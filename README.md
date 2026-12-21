@@ -63,8 +63,6 @@ lib/tree-editor/
                         and the tree's always-unfolded view
   types.ts            — shared TypeScript types
   utils.ts            — small string/DOM helpers
-public/
-  favicon.svg
 ```
 
 `notation.ts`, `layout.ts`, and `fold-map.ts` have no DOM dependency (`layout.ts`

@@ -23,8 +23,6 @@ export interface TreeDrawing {
   nodeById: Map<string, TreeNode>;
   parentByNode: Map<TreeNode, TreeNode>;
   idsByNode: Map<TreeNode, string[]>;
-  phraseCount: number;
-  leafCount: number;
 }
 
 interface DrawOptions {
@@ -160,9 +158,7 @@ export function drawTree(parsed: TreeNode, { style = "simple", idPrefix = "n", t
   }
   markup += arrowSvg.markup;
 
-  const phraseCount = nodes.filter((n) => !n.leaf).length;
-  const leafCount = nodes.filter((n) => n.leaf).length;
-  return { markup, w, h, spans, nodeById, parentByNode, idsByNode, phraseCount, leafCount };
+  return { markup, w, h, spans, nodeById, parentByNode, idsByNode };
 }
 
 // A branch that leaves the parent heading straight down and eases into the child.

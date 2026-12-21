@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BracketsIcon, GridIcon, LogoIcon, MergeIcon } from "@/components/icons";
+import { BracketsIcon, GridIcon, MergeIcon } from "@/components/icons";
 import ThemeToggle from "@/components/ThemeToggle";
 import { FLAGS } from "@/feature-flags";
 
@@ -21,9 +21,8 @@ export default function NavBar({ mode, onModeChange }: { mode: BuilderMode; onMo
 
   return (
     <nav className="navbar" aria-label="Main">
-      <div className="navbar-inner">
-        <Link href="/" className="brand" aria-label="Syntax Tree Creator">
-          <LogoIcon className="brand-mark" />
+      <div className={`navbar-inner${FLAGS.fullPageEditor ? " full" : ""}`}>
+        <Link href="/" className="brand">
           <span className="brand-name">Syntax Tree Creator</span>
         </Link>
         <div className="nav-tabs">
@@ -43,7 +42,6 @@ export default function NavBar({ mode, onModeChange }: { mode: BuilderMode; onMo
               <span className="nav-tab-label">{label}</span>
             </button>
           ))}
-          <span className="nav-sep" aria-hidden="true" />
           <Link href="/trees" className="nav-tab" title="Your saved trees" aria-current={pathname === "/trees" ? "page" : undefined}>
             <GridIcon size={15} />
             <span className="nav-tab-label">My trees</span>

@@ -66,12 +66,10 @@ export class MergeBuilder {
   private refInput: HTMLInputElement;
   private splitBtn: HTMLButtonElement;
   private hintEl: HTMLElement;
-  private trayBadge: HTMLElement;
   private tray: HTMLElement;
   private viewport: TreeViewport;
   private exportPngBtn: HTMLButtonElement;
   private exportSvgBtn: HTMLButtonElement;
-  private treeBadge: HTMLElement;
   private treeLegendEl: HTMLElement;
   private canvas: HTMLElement;
 
@@ -103,11 +101,9 @@ export class MergeBuilder {
     this.refInput = root.querySelector<HTMLInputElement>("#mbRefSentence")!;
     this.splitBtn = root.querySelector<HTMLButtonElement>("#mbSplitBtn")!;
     this.hintEl = root.querySelector<HTMLElement>("#mbHint")!;
-    this.trayBadge = root.querySelector<HTMLElement>("#mbTrayBadge")!;
     this.tray = root.querySelector<HTMLElement>("#mbTray")!;
     this.exportPngBtn = root.querySelector<HTMLButtonElement>("#mbExportPngBtn")!;
     this.exportSvgBtn = root.querySelector<HTMLButtonElement>("#mbExportSvgBtn")!;
-    this.treeBadge = root.querySelector<HTMLElement>("#mbTreeBadge")!;
     this.treeLegendEl = root.querySelector<HTMLElement>("#mbTreeLegend")!;
     this.canvas = root.querySelector<HTMLElement>("#mbCanvas")!;
     this.viewport = new TreeViewport(this.canvas, {
@@ -340,7 +336,6 @@ export class MergeBuilder {
       this.tray.innerHTML = parts.join("");
     }
     this.tray.style.setProperty("--mb-max", String(this.maxHeight()));
-    this.trayBadge.textContent = this.forest.length ? `${this.forest.length} ${this.forest.length === 1 ? "node" : "nodes"}` : "";
     this.syncPickClasses();
     this.updateHint();
     this.syncScrollFades();
@@ -727,7 +722,6 @@ export class MergeBuilder {
     const visibleForest = this.forest.filter((n) => !this.isBlank(n));
     if (!visibleForest.length) {
       this.canvas.innerHTML = '<div class="tree-empty">Add a leaf to see it appear here.</div>';
-      this.treeBadge.textContent = "";
       this.treeLegendEl.hidden = true;
       this.viewport.clear();
       return;
@@ -846,9 +840,6 @@ export class MergeBuilder {
       el.addEventListener("click", () => this.onNodeClick(el.id));
     });
 
-    const phraseCount = nodes.filter((n) => !n.leaf).length;
-    const leafCount = nodes.filter((n) => n.leaf).length;
-    this.treeBadge.textContent = `${phraseCount} ${phraseCount === 1 ? "node" : "nodes"} · ${leafCount} ${leafCount === 1 ? "leaf" : "leaves"}`;
     this.treeLegendEl.hidden = !this.activeId;
   }
 

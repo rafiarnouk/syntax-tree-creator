@@ -85,10 +85,7 @@ export class TreeEditor {
   private ta: HTMLTextAreaElement;
   private overlay: HTMLPreElement;
   private gutterEl: HTMLElement;
-  private statusEl: HTMLElement;
-  private charCountEl: HTMLElement;
   private treeArea: HTMLElement;
-  private treeBadge: HTMLElement;
   private treeLegendEl: HTMLElement;
   private acEl: HTMLElement;
   private styleToggleEl: HTMLElement | null;
@@ -122,10 +119,7 @@ export class TreeEditor {
     this.ta = root.querySelector<HTMLTextAreaElement>("#editor")!;
     this.overlay = root.querySelector<HTMLPreElement>("#overlay")!;
     this.gutterEl = root.querySelector<HTMLElement>("#gutter")!;
-    this.statusEl = root.querySelector<HTMLElement>("#statusLine")!;
-    this.charCountEl = root.querySelector<HTMLElement>("#charCount")!;
     this.treeArea = root.querySelector<HTMLElement>("#treeArea")!;
-    this.treeBadge = root.querySelector<HTMLElement>("#treeBadge")!;
     this.treeLegendEl = root.querySelector<HTMLElement>("#treeLegend")!;
     this.acEl = root.querySelector<HTMLElement>("#autocomplete")!;
     this.styleToggleEl = root.querySelector<HTMLElement>("#styleToggle");
@@ -293,7 +287,6 @@ export class TreeEditor {
     const caret = this.ta.selectionStart;
     const matchSet = findMatchSet(scan, caret);
     this.overlay.innerHTML = this.buildOverlayHTML(text, scan, matchSet, caret);
-    this.renderStatus(text, scan, caret);
 
     let foldable: FoldableNode[] = [];
     if (!text.trim()) {
@@ -301,7 +294,7 @@ export class TreeEditor {
         'Press <kbd>[</kbd> in the editor to start a node. A <b>label</b> slot and a <b>content</b> slot will appear for you to fill in.',
       );
     } else if (!scan.balanced) {
-      this.showTreeMessage("Fix the bracket error below the editor to see the tree.");
+      this.showTreeMessage(`<b>Bracket error:</b> ${escapeHtml(scan.errors[0]?.message ?? "unbalanced brackets")}<br>Fix it to see the tree.`);
     } else {
       const tree = parseTree(tokenize(text));
       if (tree) {
@@ -453,24 +446,9 @@ export class TreeEditor {
     this.gutterEl.innerHTML = html;
   }
 
-  private renderStatus(text: string, scan: BracketScan, caret: number): void {
-    if (scan.errors.length) {
-      this.statusEl.textContent = scan.errors[0].message;
-      this.statusEl.classList.add("danger");
-    } else {
-      const before = text.slice(0, caret);
-      const line = before.split("\n").length;
-      const col = caret - before.lastIndexOf("\n");
-      this.statusEl.textContent = `Line ${line}, Col ${col}`;
-      this.statusEl.classList.remove("danger");
-    }
-    this.charCountEl.textContent = `${text.length} ${text.length === 1 ? "char" : "chars"}`;
-  }
-
   private showTreeMessage(html: string): void {
     this.treeArea.innerHTML = `<div class="tree-empty">${html}</div>`;
     this.viewport.clear();
-    this.treeBadge.textContent = "";
     this.treeSpans = [];
     this.exportPngBtn.disabled = true;
     this.exportSvgBtn.disabled = true;
@@ -493,9 +471,6 @@ export class TreeEditor {
     const zoom = this.viewport.scale;
     this.treeArea.innerHTML = `<svg class="tree-svg" viewBox="0 0 ${w} ${h}" width="${w * zoom}" height="${h * zoom}">${drawing.markup}</svg>`;
     this.viewport.show(this.treeArea.querySelector<SVGSVGElement>("svg.tree-svg")!, w, h);
-
-    const { phraseCount, leafCount } = drawing;
-    this.treeBadge.textContent = `${phraseCount} ${phraseCount === 1 ? "node" : "nodes"} · ${leafCount} ${leafCount === 1 ? "leaf" : "leaves"}`;
   }
 
   // All nodes a sister of `node` dominates (plus the sisters themselves) —
@@ -1250,14 +1225,16 @@ export class TreeEditor {
     const style = getComputedStyle(this.ta);
     const lineH = parseFloat(style.lineHeight);
     const padTop = parseFloat(style.paddingTop);
+    const padBottom = parseFloat(style.paddingBottom);
     const padLeft = parseFloat(style.paddingLeft);
     const before = this.ta.value.slice(0, offset);
     const line = before.split("\n").length - 1;
     const col = offset - (before.lastIndexOf("\n") + 1);
     const top = padTop + line * lineH;
-    const view = this.ta.clientHeight;
-    if (top < this.ta.scrollTop || top + lineH > this.ta.scrollTop + view) {
-      this.ta.scrollTop = Math.max(0, top - view / 3);
+    // The padding may sit under floating controls, so only the space between counts as visible.
+    const view = this.ta.clientHeight - padTop - padBottom;
+    if (top < this.ta.scrollTop + padTop || top + lineH > this.ta.scrollTop + padTop + view) {
+      this.ta.scrollTop = Math.max(0, top - padTop - view / 3);
     }
     const ctx = document.createElement("canvas").getContext("2d");
     if (ctx) {

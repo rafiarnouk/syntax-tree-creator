@@ -33,7 +33,6 @@ export default function MergeBuilderApp({ hidden }: { hidden?: boolean }) {
       <section className="panel mb-tray-panel">
         <div className="panel-head">
           <span className="label">Leaves &amp; nodes</span>
-          <span className="badge" id="mbTrayBadge" />
         </div>
         <div className="mb-hint" id="mbHint" />
         <div className="ref-row">
@@ -53,7 +52,6 @@ export default function MergeBuilderApp({ hidden }: { hidden?: boolean }) {
         <div className="tree-hud">
           <div className="tree-hud-info">
             <span className="label">Tree</span>
-            <span className="badge" id="mbTreeBadge" />
           </div>
           <div className="tree-controls">
             <div className="zoom-toggle" id="mbZoomControls" role="group" aria-label="Zoom">

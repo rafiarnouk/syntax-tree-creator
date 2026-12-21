@@ -19,17 +19,6 @@ function Icon({ className, size = 12, children }: IconProps & { children: React.
   );
 }
 
-export function LogoIcon({ className, size = 22 }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className={className}>
-      <path d="M12 6.5 6 16.5M12 6.5l6 10" stroke="currentColor" strokeWidth={2} strokeLinecap="round" fill="none" />
-      <circle cx="12" cy="5" r="3" fill="currentColor" />
-      <circle cx="6" cy="18" r="3" fill="currentColor" />
-      <circle cx="18" cy="18" r="3" fill="currentColor" />
-    </svg>
-  );
-}
-
 export function SearchIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -183,6 +172,31 @@ export function FolderMoveIcon(props: IconProps) {
     <Icon {...props}>
       <path d="M3 7a2 2 0 012-2h4l2 2.5h8a2 2 0 012 2V18a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
       <path d="M9 13.5h6M12.5 11l2.5 2.5-2.5 2.5" />
+    </Icon>
+  );
+}
+
+export function CompressIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 12h6M7 9l3 3-3 3M20 12h-6M17 9l-3 3 3 3" />
+    </Icon>
+  );
+}
+
+export function IndentIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 5h16M10 10h10M10 14h10M4 19h16M4 9.5l3 2.5-3 2.5" />
+    </Icon>
+  );
+}
+
+export function KeyboardIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2.5" y="6" width="19" height="12" rx="2" />
+      <path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M8 14h8" />
     </Icon>
   );
 }

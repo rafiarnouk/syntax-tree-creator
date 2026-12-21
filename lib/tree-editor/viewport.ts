@@ -7,7 +7,6 @@ const ZOOM_MIN = 0.2;
 const ZOOM_MAX = 2.5;
 const ZOOM_STEP = 1.2;
 const PAN_THRESHOLD = 4;
-const AREA_PAD = 20; // .tree-area's own padding, both sides
 
 export interface ZoomControls {
   out: HTMLButtonElement;
@@ -87,8 +86,9 @@ export class TreeViewport {
   }
 
   private fitZoom(): number | null {
-    const availW = this.area.clientWidth - AREA_PAD;
-    const availH = this.area.clientHeight - AREA_PAD;
+    const style = getComputedStyle(this.area);
+    const availW = this.area.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const availH = this.area.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
     if (availW <= 0 || availH <= 0 || !this.w || !this.h) return null;
     return Math.min(availW / this.w, availH / this.h);
   }

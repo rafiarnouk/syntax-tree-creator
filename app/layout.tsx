@@ -35,7 +35,8 @@ const GLASS_LOOK = false;
 export const metadata: Metadata = {
   title: "Syntax Tree Creator",
   description: "A code-editor-grade bracket notation editor for linguistic syntax trees.",
-  icons: { icon: "/favicon.svg" },
+  // An empty icon, so browsers don't request a missing /favicon.ico.
+  icons: { icon: "data:," },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

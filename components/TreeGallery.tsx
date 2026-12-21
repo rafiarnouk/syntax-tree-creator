@@ -8,7 +8,6 @@ import {
   DownloadIcon,
   FolderIcon,
   FolderMoveIcon,
-  LogoIcon,
   PencilIcon,
   PlusIcon,
   SearchIcon,
@@ -319,7 +318,7 @@ export default function TreeGallery() {
               ) : (
                 <div className="library-empty">
                   <span className="library-empty-mark">
-                    <LogoIcon size={30} />
+                    <FolderIcon size={28} />
                   </span>
                   <h3>{project.name} is empty</h3>
                   <p>

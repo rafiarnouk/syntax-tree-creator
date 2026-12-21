@@ -1,11 +1,12 @@
 :root {
-  --bg: #fdf7e2;
+  --base: #fdf7e2;
+  --bg: var(--base);
   --surface: #ffffff;
-  --surface-2: #fefcf2;
-  --surface-3: #f3eddd;
+  --surface-2: oklab(from var(--base) calc(l + 0.0147) calc(a * 0.47) calc(b * 0.47));
+  --surface-3: oklab(from var(--base) calc(l - 0.0287) calc(a * 0.78) calc(b * 0.78));
   --ink: #073642;
   --muted: #586e75;
-  --border: #e0d8c3;
+  --border: oklab(from var(--base) calc(l - 0.0922) a b);
   --accent: #2176b5;
   --accent-ink: #ffffff;
   --accent-rgb: 33, 118, 181;
@@ -25,7 +26,9 @@
   --tree-leaf: #c0392b;
   --tree-line: #1b2233;
   --tree-arrow: #8a3fb3;
-  --shadow: 0 1px 2px rgba(88, 70, 30, 0.06), 0 10px 28px rgba(88, 70, 30, 0.08);
+  --shadow:
+    0 1px 2px oklab(from var(--base) 0.4 calc(a * 2) calc(b * 2) / 0.06),
+    0 10px 28px oklab(from var(--base) 0.4 calc(a * 2) calc(b * 2) / 0.08);
   --line-h: 23px;
   --panel-h: 70vh;
   --control-h: 26px;
@@ -125,8 +128,8 @@ body {
   top: 0;
   z-index: 30;
   background: color-mix(in srgb, var(--bg) 85%, transparent);
-  backdrop-filter: blur(12px) saturate(140%);
   -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
   border-bottom: 1px solid var(--border);
 }
 .navbar-inner {
@@ -148,10 +151,6 @@ body {
   color: var(--ink);
   text-decoration: none;
   border-radius: 8px;
-}
-.brand-mark {
-  flex: none;
-  color: var(--accent);
 }
 .brand-name {
   font-family: var(--font-boldonse), var(--font-ibm-plex-serif), serif;
@@ -196,21 +195,22 @@ body {
     0 0 0 1px var(--border),
     0 1px 3px rgba(0, 0, 0, 0.08);
 }
-.nav-sep {
-  width: 1px;
-  height: 18px;
-  margin-inline: 4px;
-  background: var(--border);
-}
 .navbar-end {
   justify-self: end;
   display: flex;
   align-items: center;
   gap: 6px;
 }
-@media (max-width: 900px) {
-  .brand-name {
+.navbar-inner.full {
+  max-width: none;
+  padding-inline: 22px 14px;
+}
+@media (max-width: 640px) {
+  .brand {
     display: none;
+  }
+  .nav-tabs {
+    grid-column: 2;
   }
 }
 @media (max-width: 560px) {
@@ -1031,17 +1031,6 @@ body {
 .gallery-empty .btn {
   margin-top: 14px;
 }
-.gallery-empty-mark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  margin-bottom: 6px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
-  color: var(--accent);
-}
 
 .reset-btn {
   font: inherit;
@@ -1557,18 +1546,6 @@ pre .indent-guide {
   box-shadow: inset 1px 0 0 var(--border);
 }
 
-.status-line {
-  padding: 7px 14px;
-  border-top: 1px solid var(--border);
-  font-family: var(--font-ibm-plex-mono), monospace;
-  font-size: 0.78rem;
-  color: var(--muted);
-  background: var(--surface-2);
-}
-.status-line.danger {
-  color: var(--danger);
-  background: var(--danger-bg);
-}
 
 .autocomplete {
   position: absolute;
@@ -1772,6 +1749,298 @@ pre .indent-guide {
 }
 .tree-empty b {
   color: var(--ink);
+}
+
+/* ---------- full-page editor (FLAGS.fullPageEditor) ---------- */
+
+.app.editor-full {
+  max-width: none;
+  height: calc(100dvh - 59px); /* below the navbar */
+  padding: 0;
+  gap: 0;
+}
+@media (min-width: 761px) {
+  html:has(.editor-full:not([hidden])) {
+    overflow: hidden;
+    scrollbar-gutter: auto;
+  }
+}
+.workspace.workspace-full {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--surface);
+  container-type: inline-size;
+}
+
+/* Content runs under the floating controls, so it's padded to start and end clear of them. */
+.editor-pane .gutter {
+  padding-top: 72px;
+  padding-bottom: 76px;
+  background: var(--surface);
+}
+.editor-pane .editor-scroll pre,
+.editor-pane .editor-scroll textarea {
+  padding-top: 72px;
+  padding-bottom: 76px;
+}
+.tree-pane .tree-area {
+  padding: 76px 24px 72px;
+}
+
+.float-bar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+.float-bar.top {
+  top: 12px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.float-bar.bottom {
+  bottom: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap-reverse;
+}
+/* Keeps a right-hand pill on the right when it wraps onto a line of its own. */
+.float-bar > .float:last-child:not(:first-child) {
+  margin-left: auto;
+}
+.float {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 8px 24px rgba(0, 0, 0, 0.07);
+}
+
+.doc-float {
+  max-width: 100%;
+  padding-inline: 6px 10px;
+}
+.float .doc-info {
+  flex: 0 1 auto;
+  gap: 4px;
+}
+.float .doc-title,
+.float .doc-project {
+  height: 34px;
+  margin-left: 0;
+  padding: 0 8px;
+  font-size: 0.98rem;
+}
+.float .doc-project {
+  max-width: 45%;
+}
+.float .doc-crumb-sep {
+  margin-left: 0;
+  font-size: 0.98rem;
+}
+.float .status-chip {
+  margin-left: 4px;
+}
+.float .doc-title {
+  gap: 7px;
+}
+.float .doc-title-edit {
+  opacity: 0.45;
+}
+.tree-pane:has(.tree-empty) .tree-view-float {
+  visibility: hidden;
+}
+
+.sentence-float {
+  flex: 1 1 210px;
+  max-width: 440px;
+  gap: 10px;
+  padding-inline: 14px;
+  cursor: text;
+}
+.sentence-label {
+  flex: none;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sentence-float .ref-input {
+  font-size: 0.95rem;
+}
+.sentence-float:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  box-shadow:
+    0 0 0 3px rgba(var(--accent-rgb), 0.14),
+    0 8px 24px rgba(0, 0, 0, 0.07);
+}
+
+.float .doc-actions {
+  gap: 2px;
+}
+.float .tree-controls {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.float .zoom-toggle,
+.float .style-toggle {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.float .style-toggle {
+  padding-left: 4px;
+  border-left: 1px solid var(--border);
+}
+.float .zoom-btn,
+.float .style-btn {
+  height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+}
+.float .zoom-btn:not(:last-child),
+.float .style-btn:not(:last-child) {
+  border-right: none;
+}
+.float .zoom-btn:hover:not(:disabled),
+.float .style-btn:hover:not(:disabled) {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+.float-bar .tree-legend {
+  position: static;
+  transform: none;
+  animation-name: float-in;
+  max-width: 100%;
+  flex-wrap: wrap;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+}
+
+.tool-btn {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    opacity 0.15s ease;
+}
+.tool-btn:hover:not(:disabled) {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+.tool-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.tool-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+@container (max-width: 380px) {
+  .tool-btn-label {
+    display: none;
+  }
+}
+
+.shortcuts-popover {
+  width: min(480px, calc(100vw - 32px));
+  padding: 20px 22px 22px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.shortcuts-popover::backdrop {
+  background: rgba(0, 0, 0, 0.2);
+}
+.shortcuts-popover h2 {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.shortcut-list {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+}
+.shortcut-list > div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
+}
+.shortcut-list dt {
+  font-size: 0.82rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.shortcut-list dd {
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 760px) {
+  .app.editor-full {
+    height: auto;
+  }
+  .workspace.workspace-full {
+    grid-template-rows: 65vh 1px 75vh;
+  }
+  .sentence-float {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .tree-pane .tree-area {
+    padding-top: 128px;
+  }
 }
 
 /* ---------- bottom-up merge builder ---------- */
@@ -2193,6 +2462,16 @@ pre .indent-guide {
     opacity: 1;
   }
 }
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 @keyframes legend-in {
   from {
     opacity: 0;
@@ -2226,7 +2505,6 @@ body,
 .panel,
 .panel-head,
 .ref-row,
-.status-line,
 .gutter,
 .editor-scroll textarea,
 .editor-scroll pre,
@@ -2379,12 +2657,11 @@ kbd {
   background: var(--glass);
   border-color: var(--glass-edge);
   box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
 }
 :where([data-look="glass"]) .panel-head,
 :where([data-look="glass"]) .gutter,
-:where([data-look="glass"]) .status-line,
 :where([data-look="glass"]) .mb-hint {
   background: var(--glass-2);
 }
@@ -2397,6 +2674,6 @@ kbd {
 :where([data-look="glass"]) .tree-hud .style-toggle,
 :where([data-look="glass"]) .tree-legend {
   background: var(--glass-strong);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
