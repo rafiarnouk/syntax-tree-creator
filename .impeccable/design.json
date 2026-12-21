@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T17:04:34.456Z",
+  "title": "Design System: Syntax Tree Creator",
+  "extensions": {
+    "colorMeta": {
+      "ink-blue": {
+        "role": "primary",
+        "displayName": "Ink Blue",
+        "canonical": "oklch(54.8% 0.125 246.0)",
+        "tonalRamp": [
+          "#000c1a",
+          "#002744",
+          "#024571",
+          "#14669f",
+          "#3e88c4",
+          "#6dabe1",
+          "#9bcffe",
+          "#e2f1fe"
+        ]
+      },
+      "cream-base": {
+        "role": "neutral",
+        "displayName": "Cream Base",
+        "canonical": "var(--base) = #fdf7e2",
+        "tonalRamp": [
+          "#0c0b08",
+          "#262521",
+          "#44423c",
+          "#646159",
+          "#858277",
+          "#a9a597",
+          "#cec9b8",
+          "#f4efda"
+        ]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "cream-light": {
+        "role": "neutral",
+        "displayName": "Cream Light",
+        "canonical": "oklab(from var(--base) calc(l + 0.0147) calc(a * 0.47) calc(b * 0.47))",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#43423f",
+          "#62615d",
+          "#84827d",
+          "#a7a59e",
+          "#cbc9c1",
+          "#f1eee5"
+        ]
+      },
+      "cream-deep": {
+        "role": "neutral",
+        "displayName": "Cream Deep",
+        "canonical": "oklab(from var(--base) calc(l - 0.0287) calc(a * 0.78) calc(b * 0.78))",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262522",
+          "#43423d",
+          "#63615a",
+          "#858279",
+          "#a8a59a",
+          "#cdc9bb",
+          "#f3eede"
+        ]
+      },
+      "cream-rule": {
+        "role": "neutral",
+        "displayName": "Cream Rule",
+        "canonical": "oklab(from var(--base) calc(l - 0.0922) a b)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#262520",
+          "#44423b",
+          "#646157",
+          "#868375",
+          "#a9a595",
+          "#cec9b6",
+          "#f4efdb"
+        ]
+      },
+      "slate-ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "oklch(30.9% 0.052 219.7)",
+        "tonalRamp": [
+          "#000e13",
+          "#012a35",
+          "#214853",
+          "#466771",
+          "#6c8891",
+          "#92aab1",
+          "#bacdd3",
+          "#e4f1f6"
+        ]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "oklch(52.3% 0.028 219.1)",
+        "tonalRamp": [
+          "#040d10",
+          "#1a282c",
+          "#34454b",
+          "#50656c",
+          "#72868d",
+          "#96a9af",
+          "#bdccd1",
+          "#e4f1f5"
+        ]
+      },
+      "signal-red": {
+        "role": "signal",
+        "displayName": "Signal Red",
+        "canonical": "oklch(58.6% 0.206 27.1)",
+        "tonalRamp": [
+          "#1f0001",
+          "#4d0003",
+          "#800109",
+          "#b31b1d",
+          "#e23e38",
+          "#fe7468",
+          "#feb3aa",
+          "#fee9e6"
+        ]
+      },
+      "signal-red-wash": {
+        "role": "signal",
+        "displayName": "Red Wash",
+        "canonical": "oklch(94.9% 0.020 40.5)",
+        "tonalRamp": [
+          "#0d0a0a",
+          "#272423",
+          "#46413f",
+          "#675f5d",
+          "#89807d",
+          "#aea29e",
+          "#d4c6c1",
+          "#fbeae4"
+        ]
+      },
+      "signal-green": {
+        "role": "signal",
+        "displayName": "Signal Green",
+        "canonical": "oklch(51.7% 0.109 162.4)",
+        "tonalRamp": [
+          "#000f07",
+          "#012d1d",
+          "#014f35",
+          "#06734f",
+          "#439571",
+          "#72b695",
+          "#a0d8bc",
+          "#cdfbe3"
+        ]
+      },
+      "signal-amber": {
+        "role": "signal",
+        "displayName": "Signal Amber",
+        "canonical": "oklch(55.5% 0.146 49.0)",
+        "tonalRamp": [
+          "#180500",
+          "#3f1800",
+          "#6b2d00",
+          "#9a4501",
+          "#c2652c",
+          "#e18d5f",
+          "#feb690",
+          "#feeadf"
+        ]
+      },
+      "focus-yellow": {
+        "role": "tree",
+        "displayName": "Focus Yellow",
+        "canonical": "oklch(94.5% 0.124 101.5)",
+        "tonalRamp": [
+          "#0e0b00",
+          "#282613",
+          "#474325",
+          "#686337",
+          "#8c844b",
+          "#b1a760",
+          "#d8cc75",
+          "#fff290"
+        ]
+      },
+      "c-command-pink": {
+        "role": "tree",
+        "displayName": "C-command Pink",
+        "canonical": "oklch(89.9% 0.059 343.2)",
+        "tonalRamp": [
+          "#10090d",
+          "#2b2227",
+          "#4c3d45",
+          "#6f5a66",
+          "#947989",
+          "#bb9aad",
+          "#e4bcd2",
+          "#ffe7f4"
+        ]
+      },
+      "dominance-blue": {
+        "role": "tree",
+        "displayName": "Dominance Blue",
+        "canonical": "oklch(90.1% 0.055 230.9)",
+        "tonalRamp": [
+          "#060c10",
+          "#1d272c",
+          "#35454c",
+          "#506570",
+          "#6c8795",
+          "#89abbc",
+          "#a8d0e5",
+          "#dcf3fe"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "The navbar name only."
+      },
+      "page-title": {
+        "displayName": "Page title",
+        "purpose": "Page-level headings such as the My trees project title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The open tree's title and project breadcrumb."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Hints, descriptions, dialog text, card metadata."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, tabs, segmented options, fields."
+      },
+      "overline": {
+        "displayName": "Overline",
+        "purpose": "Uppercase pane and field labels, status chips."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Bracket editor text and gutter; 23px line grid."
+      },
+      "tree": {
+        "displayName": "Tree",
+        "purpose": "Node labels in the SVG; owned by the renderer."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ambient",
+        "value": "0 1px 2px oklab(from var(--base) 0.4 calc(a * 2) calc(b * 2) / 0.06), 0 10px 28px oklab(from var(--base) 0.4 calc(a * 2) calc(b * 2) / 0.08)",
+        "purpose": "Dialogs, popovers, hovered tree cards (--shadow)."
+      },
+      {
+        "name": "float",
+        "value": "0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.07)",
+        "purpose": "Frosted pills over the panes."
+      },
+      {
+        "name": "selected-segment",
+        "value": "0 0 0 1px var(--border), 0 1px 3px rgba(0,0,0,0.08)",
+        "purpose": "Active navbar tab and segmented option."
+      },
+      {
+        "name": "resting-card",
+        "value": "0 1px 2px rgba(0,0,0,0.05)",
+        "purpose": "Tree cards before hover."
+      },
+      {
+        "name": "focus-glow",
+        "value": "0 0 0 3px rgba(var(--accent-rgb), 0.14)",
+        "purpose": "Sentence float while focused."
+      }
+    ],
+    "glass": [
+      {
+        "name": "float",
+        "value": "background: color-mix(in srgb, var(--surface) 72%, transparent); backdrop-filter: blur(14px) saturate(150%)"
+      },
+      {
+        "name": "navbar",
+        "value": "background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px) saturate(140%)"
+      }
+    ],
+    "motion": [
+      {
+        "name": "hover",
+        "value": "0.15s ease",
+        "purpose": "Colour and opacity changes on hover."
+      },
+      {
+        "name": "card-lift",
+        "value": "0.18s ease",
+        "purpose": "Tree card translateY(-2px) and shadow."
+      },
+      {
+        "name": "pop-fade-in",
+        "value": "opacity 0 to 1, 0.2s ease",
+        "purpose": "Status chips, highlights, cards on creation."
+      },
+      {
+        "name": "float-in",
+        "value": "opacity 0 and translateY(6px) to rest, 0.18s ease",
+        "purpose": "Relations legend appearing in a float bar."
+      },
+      {
+        "name": "app-in",
+        "value": "opacity 0 to 1, 0.2s",
+        "purpose": "Route switch between builder and My trees."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.93) on icon buttons",
+        "purpose": "Active state for icon buttons."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations forced to 0.001ms",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tabs-compact",
+        "value": "560px"
+      },
+      {
+        "name": "brand-hidden",
+        "value": "640px"
+      },
+      {
+        "name": "panes-stack",
+        "value": "760px"
+      },
+      {
+        "name": "pane-tools-compact",
+        "value": "380px (container query on .pane)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Resting secondary action: white with a rule border.",
+      "html": "<button class=\"ds-btn\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg> Example</button>",
+      "css": ".ds-btn{--base:#fdf7e2;--surface:#fff;--surface-2:#fffcf2;--surface-3:#f2eddd;--ink:#073642;--muted:#586e75;--border:#ded9c4;--accent:#2176b5;--accent-ink:#fff;--accent-rgb:33,118,181;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;font-size:.85rem;font-weight:500;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--ink);cursor:pointer;transition:background-color .15s ease}.ds-btn:hover{background:var(--surface-3)}.ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ds-btn:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one committing action in view, such as Save.",
+      "html": "<button class=\"ds-btn-primary\">Save</button>",
+      "css": ".ds-btn-primary{--base:#fdf7e2;--surface:#fff;--surface-2:#fffcf2;--surface-3:#f2eddd;--ink:#073642;--muted:#586e75;--border:#ded9c4;--accent:#2176b5;--accent-ink:#fff;--accent-rgb:33,118,181;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;font-size:.85rem;font-weight:500;display:inline-flex;align-items:center;height:34px;padding:0 14px;border:1px solid var(--accent);border-radius:9px;background:var(--accent);color:var(--accent-ink);box-shadow:0 1px 2px rgba(var(--accent-rgb),.35);cursor:pointer}.ds-btn-primary:hover{background:color-mix(in srgb,var(--accent) 86%,var(--ink))}.ds-btn-primary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ds-btn-primary:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Default control inside floats: no fill until hovered.",
+      "html": "<button class=\"ds-btn-ghost\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg> New</button>",
+      "css": ".ds-btn-ghost{--base:#fdf7e2;--surface:#fff;--surface-2:#fffcf2;--surface-3:#f2eddd;--ink:#073642;--muted:#586e75;--border:#ded9c4;--accent:#2176b5;--accent-ink:#fff;--accent-rgb:33,118,181;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;font-size:.85rem;font-weight:500;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}.ds-btn-ghost:hover{background:var(--surface-3);color:var(--ink)}.ds-btn-ghost:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ds-btn-ghost:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Navbar Tabs",
+      "kind": "nav",
+      "refersTo": "nav-tab",
+      "description": "Builder and My trees switch in the navbar; current tab is a lifted white segment.",
+      "html": "<nav class=\"ds-tabs\"><a class=\"ds-tab\" aria-current=\"page\" href=\"#\">Top-down</a><a class=\"ds-tab\" href=\"#\">My trees</a></nav>",
+      "css": ".ds-tabs{--base:#fdf7e2;--surface:#fff;--surface-2:#fffcf2;--surface-3:#f2eddd;--ink:#073642;--muted:#586e75;--border:#ded9c4;--accent:#2176b5;--accent-ink:#fff;--accent-rgb:33,118,181;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;display:inline-flex;gap:2px;padding:3px;background:var(--surface-3);border:1px solid var(--border);border-radius:11px}.ds-tab{font-size:.85rem;font-weight:500;display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:8px;color:var(--muted);text-decoration:none}.ds-tab:hover{color:var(--ink)}.ds-tab[aria-current=page]{background:var(--surface);color:var(--accent);box-shadow:0 0 0 1px var(--border),0 1px 3px rgba(0,0,0,.08)}.ds-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "segmented",
+      "description": "Sort and view switches on a Cream Light track.",
+      "html": "<div class=\"ds-seg\"><button aria-pressed=\"true\">Last edited</button><button aria-pressed=\"false\">Name</button></div>",
+      "css": ".ds-seg{--base:#fdf7e2;--surface:#fff;--surface-2:#fffcf2;--surface-3:#f2eddd;--ink:#073642;--muted:#586e75;--border:#ded9c4;--accent:#2176b5;--accent-ink:#fff;--accent-rgb:33,118,181;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;display:inline-flex;gap:2px;padding:3px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px}.ds-seg button{font:inherit;font-size:.82rem;font-weight:500;height:30px;padding:0 12px;border:none;border-radius:7px;background:transparent;color:var(--muted);cursor:pointer}.ds-seg button:hover{color:var(--ink)}.ds-seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--border),0 1px 3px rgba(0,0,0,.08)}.ds-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ds-seg button:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "text-field",
+      "description": "Dialog and search input; focus outline sits inside the border.",
+      "html": "<input class=\"ds-field\" placeholder=\"Tree name\">",
+      "css": ".ds-field{--base:#fdf7e2;--surface:#fff;--surface-2:#fffcf2;--surface-3:#f2eddd;--ink:#073642;--muted:#586e75;--border:#ded9c4;--accent:#2176b5;--accent-ink:#fff;--accent-rgb:33,118,181;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;font-size:.86rem;height:36px;padding:6px 10px;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:7px}.ds-field::placeholder{color:var(--muted)}.ds-field:hover{border-color:color-mix(in srgb,var(--ink) 20%,var(--border))}.ds-field:focus-visible{outline:2px solid var(--accent);outline-offset:-1px}"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "status-chip",
+      "description": "Save state beside the title: coloured text on a 12% wash of itself.",
+      "html": "<span class=\"ds-chip ok\"><span class=\"ds-dot\"></span>Saved</span> <span class=\"ds-chip warn\"><span class=\"ds-dot\"></span>Unsaved</span>",
+      "css": ".ds-chip{--base:#fdf7e2;--surface:#fff;--surface-2:#fffcf2;--surface-3:#f2eddd;--ink:#073642;--muted:#586e75;--border:#ded9c4;--accent:#2176b5;--accent-ink:#fff;--accent-rgb:33,118,181;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:.76rem;font-weight:600;background:color-mix(in srgb,currentColor 12%,transparent)}.ds-chip.ok{color:var(--success)}.ds-chip.warn{color:var(--warn)}.ds-dot{width:6px;height:6px;border-radius:50%;background:currentColor}"
+    },
+    {
+      "name": "Float",
+      "kind": "custom",
+      "refersTo": "float",
+      "description": "Signature frosted pill that holds one job's controls over a pane.",
+      "html": "<div class=\"ds-float-stage\"><div class=\"ds-float\"><span class=\"ds-crumb\">Syntax 101</span><span class=\"ds-sep\">/</span><span class=\"ds-title\">Passive clause</span><button class=\"ds-fbtn\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg> New</button><button class=\"ds-fsave\">Save</button></div></div>",
+      "css": ".ds-float-stage{--base:#fdf7e2;--surface:#fff;--surface-2:#fffcf2;--surface-3:#f2eddd;--ink:#073642;--muted:#586e75;--border:#ded9c4;--accent:#2176b5;--accent-ink:#fff;--accent-rgb:33,118,181;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;padding:24px;background:repeating-linear-gradient(0deg,#fff 0 23px,#f2eddd 23px 24px)}.ds-float{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:4px 4px 4px 10px;background:color-mix(in srgb,var(--surface) 72%,transparent);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);border:1px solid color-mix(in srgb,var(--border) 85%,transparent);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.07)}.ds-crumb{font-size:.98rem;font-weight:500;color:var(--muted);padding:0 4px}.ds-sep{color:var(--border)}.ds-title{font-size:.98rem;font-weight:600;color:var(--ink);padding:0 8px}.ds-fbtn{font:inherit;font-size:.85rem;font-weight:500;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:none;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}.ds-fbtn:hover{background:var(--surface-3);color:var(--ink)}.ds-fsave{font:inherit;font-size:.85rem;font-weight:500;height:34px;padding:0 14px;border:none;border-radius:9px;background:var(--accent);color:var(--accent-ink);cursor:pointer}.ds-fsave:hover{background:color-mix(in srgb,var(--accent) 86%,var(--ink))}.ds-fbtn:focus-visible,.ds-fsave:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ds-fbtn:active,.ds-fsave:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Tree Card",
+      "kind": "card",
+      "refersTo": "tree-card",
+      "description": "Saved tree in My trees: outline preview over title and metadata.",
+      "html": "<button class=\"ds-card\"><span class=\"ds-prev\"><svg width=\"120\" height=\"80\" viewBox=\"0 0 120 80\" fill=\"none\" stroke=\"#073642\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M60 10L30 40M60 10L90 40M30 40L15 70M30 40L45 70M90 40L90 70\"/><g fill=\"#073642\" stroke=\"none\"><circle cx=\"60\" cy=\"10\" r=\"3\"/><circle cx=\"30\" cy=\"40\" r=\"3\"/><circle cx=\"90\" cy=\"40\" r=\"3\"/></g></svg></span><span class=\"ds-cbody\"><b>Passive clause</b><small>Edited 2 days ago</small></span></button>",
+      "css": ".ds-card{--base:#fdf7e2;--surface:#fff;--surface-2:#fffcf2;--surface-3:#f2eddd;--ink:#073642;--muted:#586e75;--border:#ded9c4;--accent:#2176b5;--accent-ink:#fff;--accent-rgb:33,118,181;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;display:flex;flex-direction:column;width:260px;padding:0;text-align:left;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}.ds-card:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(80,60,0,.06),0 10px 28px rgba(80,60,0,.08);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}.ds-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ds-card:active{transform:none}.ds-prev{display:flex;align-items:center;justify-content:center;height:190px;margin:6px 6px 0;border-radius:10px;background:var(--surface-2)}.ds-cbody{display:flex;flex-direction:column;gap:3px;padding:12px 16px 14px}.ds-cbody b{font-weight:600;font-size:.95rem}.ds-cbody small{color:var(--muted);font-size:.8rem}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Linguist's Workbench",
+    "overview": "A well-kept bench for one job: building a correct tree. The bracket notation and the tree drawing are the work on the bench, and they fill it edge to edge. Every tool sits within reach, as a small frosted pill set down over the work, and nothing on the bench is ornamental. People come back to it night after night for homework, lectures and papers, so it is built for repeated use: things stay where they were, controls are the size of a hand, and the interface never asks to be looked at.\n\nThe feel is **precise**: tight alignment, exact control heights, code-editor discipline in the text pane, and a single accent blue used only where something is chosen or about to be committed. Warmth comes from the cream paper under the work, not from decoration.\n\nThe workbench rejects three looks. **Boxed panels:** framed cards in rows with cream gaps around them; the full-page editor exists to get away from that. **Generic SaaS:** gradients, big hero type, purple-blue startup styling. **Dated academic:** the plain, form-like look of older linguistics tools.",
+    "keyCharacteristics": [
+      "The editor and the tree fill the page under the navbar; there are no framing panels.",
+      "Controls float over the work in frosted pills (72% surface, 14px blur), grouped by job.",
+      "Warm cream paper, slate ink, one accent blue.",
+      "Three type voices: Boldonse for the name, Host Grotesk for the interface, IBM Plex Mono for notation.",
+      "Colour is reserved for the tree, its relations, and status."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Ink Blue marks the one thing that is chosen or about to be committed. If two blue things compete in one view, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Colour Belongs to the Tree Rule",
+        "body": "Saturated colour appears only in the tree drawing, the relation highlights and the status chips. Chrome is cream, white, slate and one blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Base Rule",
+        "body": "Light-mode creams are never hard-coded. Change `--base` and let `--surface-2`, `--surface-3` and `--border` follow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Word Display Rule",
+        "body": "Boldonse never sets a sentence. If it would wrap, use Host Grotesk 600 instead.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lift Means Float Rule",
+        "body": "A shadow means the element sits above the work and the work continues beneath it. Anything that sits in the flow gets a border, not a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** let the editor and the tree fill the page edge to edge, and put controls in floats over them.",
+      "**Do** group floating controls by job, one pill per job, and pad pane content so it starts and ends clear of the pills (72 to 76px).",
+      "**Do** derive every light-mode cream from `--base` (#fdf7e2); use `--surface-2` for quiet fills and `--surface-3` for hovers only.",
+      "**Do** keep Ink Blue (#2176b5) for the one chosen or committing element in view, plus focus outlines.",
+      "**Do** keep control heights consistent within a row (34px buttons, 32px tabs, 30px segments, 44px floats).",
+      "**Do** write `-webkit-backdrop-filter` before `backdrop-filter`.",
+      "**Do** hide controls that have nothing to act on, rather than showing them disabled.",
+      "**Do** respect `prefers-reduced-motion`; motion stays short (0.12 to 0.25s ease) and moves at most 6px."
+    ],
+    "donts": [
+      "**Don't** change how trees are drawn: node fonts, colours, spacing and lines belong to the renderer.",
+      "**Don't** bring back boxed panels: framed cards in rows with cream gaps around them, or toolbars on rows of their own.",
+      "**Don't** drift into generic SaaS styling: gradients, big hero type, purple-blue palettes, decorative illustration.",
+      "**Don't** fall back on the dated academic look: plain form controls, grey boxes, default browser styling.",
+      "**Don't** put saturated colour in the chrome; it belongs to the tree, its relations and the status chips.",
+      "**Don't** set sentences in Boldonse, or use it below 0.92rem.",
+      "**Don't** add counters or metrics (node, leaf, character, line counts) to the interface.",
+      "**Don't** use a shadow on anything that sits in the flow; borders separate, shadows float."
+    ]
+  }
+}
