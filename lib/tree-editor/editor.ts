@@ -37,7 +37,8 @@ const FANCY_STYLE_ENABLED = false;
 // Typed text gets checked against this as you go; a matching trigger right
 // before the cursor is replaced with its symbol.
 const SHORTCUTS: Record<string, string> = {
-  "\\phi": "Φ",
+  "/null": "∅",
+  "\\null": "∅",
 };
 
 const NAV_KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"]);
@@ -268,7 +269,7 @@ export class TreeEditor {
 
   // ---------- core update loop ----------
 
-  // Replaces a trigger ending right at the cursor (e.g. "\phi") with its symbol.
+  // Replaces a trigger ending right at the cursor (e.g. "/null") with its symbol.
   private expandShortcuts(): void {
     if (this.ta.selectionStart !== this.ta.selectionEnd) return;
     const pos = this.ta.selectionStart;
@@ -493,16 +494,6 @@ export class TreeEditor {
     this.treeArea.innerHTML = `<svg class="tree-svg" viewBox="0 0 ${w} ${h}" width="${w * zoom}" height="${h * zoom}">${drawing.markup}</svg>`;
     this.viewport.show(this.treeArea.querySelector<SVGSVGElement>("svg.tree-svg")!, w, h);
 
-    this.treeArea.querySelectorAll<SVGTextElement>(".tree-node").forEach((el) => {
-      el.addEventListener("click", () => {
-        const s = +el.getAttribute("data-start")!;
-        const e = +el.getAttribute("data-end")!;
-        this.ta.focus();
-        this.ta.setSelectionRange(s, e);
-        this.update();
-      });
-    });
-
     const { phraseCount, leafCount } = drawing;
     this.treeBadge.textContent = `${phraseCount} ${phraseCount === 1 ? "node" : "nodes"} · ${leafCount} ${leafCount === 1 ? "leaf" : "leaves"}`;
   }
@@ -548,6 +539,7 @@ export class TreeEditor {
     rect.setAttribute("width", String(box.width + PAD_X * 2));
     rect.setAttribute("height", String(box.height + PAD_Y * 2));
     rect.setAttribute("rx", "4");
+    rect.setAttribute("data-node", el.id);
     svg.insertBefore(rect, svg.firstChild);
   }
 
@@ -1143,6 +1135,16 @@ export class TreeEditor {
       else if (btn.hasAttribute("data-fold-start")) this.foldRange(+btn.getAttribute("data-fold-start")!, +btn.getAttribute("data-fold-end")!);
     });
 
+    // Pressing a node mustn't blur the editor: the blur tidies the current
+    // leaf, which redraws the tree under the pointer and loses the click.
+    this.treeArea.addEventListener("mousedown", (e) => {
+      if (this.nodeIdAt(e.target) && document.activeElement === this.ta) e.preventDefault();
+    });
+    this.treeArea.addEventListener("click", (e) => {
+      const id = this.nodeIdAt(e.target);
+      if (id) this.jumpToNode(id);
+    });
+
     this.exportPngBtn.addEventListener("click", () => this.exportPng());
     this.exportSvgBtn.addEventListener("click", () => this.exportSvg());
     this.formatBtn.addEventListener("click", () => this.formatDocument());
@@ -1225,6 +1227,50 @@ export class TreeEditor {
     const compact = compactTree(tree);
     this.ta.focus();
     this.setValue(compact, compact.length);
+  }
+
+  private nodeIdAt(target: EventTarget | null): string | null {
+    const el = target instanceof Element ? target.closest(".tree-node, [data-node]") : null;
+    return el ? el.getAttribute("data-node") || el.id : null;
+  }
+
+  // Selects a tree node's text and scrolls the editor to where it starts.
+  private jumpToNode(id: string): void {
+    // Tidying only changes whitespace, so the node keeps its id across the redraw.
+    this.collapseLeafAtCursor();
+    const span = this.treeSpans.find((sp) => sp.id === id);
+    if (!span) return;
+    this.ta.focus({ preventScroll: true });
+    this.ta.setSelectionRange(span.start, span.end, "backward");
+    this.scrollToOffset(span.start);
+    this.update();
+  }
+
+  private scrollToOffset(offset: number): void {
+    const style = getComputedStyle(this.ta);
+    const lineH = parseFloat(style.lineHeight);
+    const padTop = parseFloat(style.paddingTop);
+    const padLeft = parseFloat(style.paddingLeft);
+    const before = this.ta.value.slice(0, offset);
+    const line = before.split("\n").length - 1;
+    const col = offset - (before.lastIndexOf("\n") + 1);
+    const top = padTop + line * lineH;
+    const view = this.ta.clientHeight;
+    if (top < this.ta.scrollTop || top + lineH > this.ta.scrollTop + view) {
+      this.ta.scrollTop = Math.max(0, top - view / 3);
+    }
+    const ctx = document.createElement("canvas").getContext("2d");
+    if (ctx) {
+      ctx.font = `${style.fontSize} ${style.fontFamily}`;
+      const left = padLeft + col * ctx.measureText("0").width;
+      const width = this.ta.clientWidth;
+      if (left < this.ta.scrollLeft + padLeft || left > this.ta.scrollLeft + width - padLeft * 2) {
+        this.ta.scrollLeft = Math.max(0, left - padLeft * 2);
+      }
+    }
+    this.syncScroll();
+    const box = this.ta.getBoundingClientRect();
+    if (box.bottom < 0 || box.top > window.innerHeight) this.ta.scrollIntoView({ block: "center" });
   }
 
   private syncScroll(): void {

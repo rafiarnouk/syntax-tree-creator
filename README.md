@@ -32,6 +32,7 @@ Every push to `main` redeploys; every PR gets its own preview URL.
 ## Project structure
 
 ```
+feature-flags.ts     — switches features on and off across the site
 app/
   layout.tsx        — root layout: fonts (next/font/google), page metadata,
                         and <Workspace>
@@ -40,12 +41,14 @@ app/
   globals.css        — all styling (light/dark aware via CSS custom properties)
 components/
   Workspace.tsx      — keeps both builders mounted across routes; owns the
-                        save/open actions and the prompt dialog
+                        save/open/move actions, the project list and the
+                        prompt dialog
   TreeEditorApp.tsx  — thin React wrapper: mounts TreeEditor against a ref
   NavBar.tsx         — top bar: builder modes, My trees, theme toggle
-  DocumentBar.tsx    — the open tree's title and save status, New / Example / Save
+  DocumentBar.tsx    — the open tree's project / title breadcrumb and save
+                        status, New / Example / Save
   SplitDivider.tsx   — the draggable line between the editor and the tree
-  TreeGallery.tsx    — the saved-tree gallery
+  TreeGallery.tsx    — the saved-tree gallery: project sidebar and tree grid
 lib/tree-editor/
   editor.ts          — TreeEditor: a vanilla DOM controller, not a React
                         component — owns the editor's DOM directly (overlay
@@ -53,8 +56,8 @@ lib/tree-editor/
   notation.ts         — pure parsing: tokenizer, tree parser, bracket scanner
   layout.ts           — tidy-tree layout: packs subtrees by their contours
   tree-render.ts      — draws a parsed tree as SVG markup, with no editor needed
-  tree-store.ts       — saved trees: the TreeStore interface and its
-                        localStorage implementation
+  tree-store.ts       — saved trees and projects: the TreeStore interface
+                        and its localStorage implementation
   tree-session.ts     — links the editor to the saved tree it has open
   fold-map.ts         — coordinate mapping between the editor's folded view
                         and the tree's always-unfolded view
@@ -83,6 +86,10 @@ Trees are saved to `localStorage` for now, so they stay in one browser. The plan
 is to move them to Firebase (Auth + Firestore): implement `TreeStore` against
 Firestore and swap the `treeStore` export in `tree-store.ts`. Everything else
 already goes through that interface, which is async for this reason.
+
+Every tree belongs to exactly one project, and there is always at least one
+project (a fresh one is named "Scratch"). Trees saved before projects existed,
+or whose project is missing, are filed into the oldest project when read.
 
 The editor's draft is separate from saved trees. It is written on every change,
 so unsaved work survives a reload; saving copies it into the open tree.

@@ -1,7 +1,8 @@
 "use client";
 
-import { useSessionState, useWorkspace } from "@/components/Workspace";
-import { FileIcon, PencilIcon, PlusIcon, SaveIcon, SparkIcon } from "@/components/icons";
+import Link from "next/link";
+import { useProjects, useSessionState, useWorkspace } from "@/components/Workspace";
+import { FileIcon, FolderIcon, PencilIcon, PlusIcon, SaveIcon, SparkIcon } from "@/components/icons";
 import { EXAMPLE_TREE } from "@/lib/tree-editor/editor";
 
 const STATUS = {
@@ -16,18 +17,29 @@ export default function DocumentBar() {
   const { tree, status, failed } = useSessionState();
   const chip = failed ? { text: "Couldn't save", tone: "danger" } : STATUS[status];
   const named = Boolean(tree);
+  const project = useProjects().projects?.find((p) => p.id === tree?.projectId);
 
   return (
     <header className="doc-bar">
       <div className="doc-info">
+        {project && (
+          <>
+            <Link href={`/trees?project=${encodeURIComponent(project.id)}`} className="doc-project" title={`Open ${project.name} in My trees`}>
+              <FolderIcon size={16} className="doc-title-icon" />
+              <span className="doc-title-text">{project.name}</span>
+            </Link>
+            <span className="doc-crumb-sep" aria-hidden="true">
+              /
+            </span>
+          </>
+        )}
         <button
           type="button"
           className={`doc-title${named ? "" : " untitled"}`}
-          disabled={!named && status === "blank"}
           title={named ? "Rename this tree" : "Save and name this tree"}
           onClick={() => (tree ? rename(tree) : save())}
         >
-          <FileIcon size={16} className="doc-title-icon" />
+          {!project && <FileIcon size={16} className="doc-title-icon" />}
           <span className="doc-title-text">{tree?.title || "Untitled tree"}</span>
           <PencilIcon size={13} className="doc-title-edit" />
         </button>
@@ -53,7 +65,7 @@ export default function DocumentBar() {
           className="btn primary"
           id="saveBtn"
           type="button"
-          disabled={status === "blank" || status === "saved"}
+          disabled={status === "saved"}
           title="Save this tree (⌘S or Ctrl+S)"
           onClick={save}
         >

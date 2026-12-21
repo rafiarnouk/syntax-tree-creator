@@ -8,8 +8,8 @@ import type { SavedTree, TreeStore } from "./tree-store";
 
 const OPEN_TREE_KEY = "syntax-tree-creator-open-tree";
 
-// blank: nothing to save. new: text that was never saved. edited: differs from
-// the open tree. saved: matches it.
+// blank: nothing written yet (it can still be saved under a title). new: text
+// that was never saved. edited: differs from the open tree. saved: matches it.
 export type SaveStatus = "blank" | "new" | "edited" | "saved";
 
 export interface SessionState {
@@ -62,8 +62,9 @@ export class TreeSession {
       : "";
   }
 
-  // `title` names a tree saved for the first time; an open tree keeps its own.
-  async save(title = ""): Promise<void> {
+  // `title` and `projectId` apply to a tree saved for the first time; an open
+  // tree keeps its own.
+  async save(title = "", projectId = ""): Promise<void> {
     if (!this.editor) return;
     const { source, sentence } = this.editor;
     const { tree } = this.state;
@@ -72,7 +73,7 @@ export class TreeSession {
         const followsSentence = tree.title === tree.sentence && sentence.trim();
         this.link(await this.store.update(tree.id, { source, sentence, title: followsSentence ? sentence : tree.title }));
       } else {
-        this.link(await this.store.create({ title, sentence, source }));
+        this.link(await this.store.create({ projectId, title, sentence, source }));
       }
     } catch {
       this.publish(tree, true);
@@ -111,7 +112,7 @@ export class TreeSession {
     if (!this.editor) return "blank";
     const { source, sentence } = this.editor;
     if (tree) return source === tree.source && sentence === tree.sentence ? "saved" : "edited";
-    return source.trim() ? "new" : "blank";
+    return source.trim() || sentence.trim() ? "new" : "blank";
   }
 
   private publish(tree: SavedTree | null, failed = false): void {

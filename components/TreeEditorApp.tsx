@@ -28,7 +28,7 @@ export default function TreeEditorApp({ hidden, onReady }: { hidden?: boolean; o
   const onKeyDown = (e: React.KeyboardEvent) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
       e.preventDefault();
-      if (session.getState().status !== "blank") save();
+      if (session.getState().status !== "saved") save();
     }
   };
 

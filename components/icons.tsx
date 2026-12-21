@@ -169,3 +169,20 @@ export function ClockIcon(props: IconProps) {
     </Icon>
   );
 }
+
+export function FolderIcon({ filled, ...props }: IconProps & { filled?: boolean }) {
+  return (
+    <Icon {...props}>
+      <path d="M3 7a2 2 0 012-2h4l2 2.5h8a2 2 0 012 2V18a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" fill={filled ? "currentColor" : "none"} />
+    </Icon>
+  );
+}
+
+export function FolderMoveIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3 7a2 2 0 012-2h4l2 2.5h8a2 2 0 012 2V18a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+      <path d="M9 13.5h6M12.5 11l2.5 2.5-2.5 2.5" />
+    </Icon>
+  );
+}
