@@ -1,18 +1,28 @@
 "use client";
 
-import { memo, useEffect, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useProjects, useSessionState, useWorkspace } from "@/components/Workspace";
+import { MenuItem, MenuPopup, MenuSeparator } from "@/components/Menu";
+import ThemeToggle from "@/components/ThemeToggle";
+import { useAppNav, useProjects, useSessionState, useWorkspace } from "@/components/Workspace";
+import { FLAGS } from "@/feature-flags";
 import {
+  CheckIcon,
+  ChevronDownIcon,
   ClockIcon,
+  CloseIcon,
   DownloadIcon,
+  FileIcon,
   FolderIcon,
   FolderMoveIcon,
+  MoreIcon,
   PencilIcon,
   PlusIcon,
   SearchIcon,
   TrashIcon,
+  TreeIcon,
 } from "@/components/icons";
+import { EXAMPLE_TREE } from "@/lib/tree-editor/editor";
 import { drawOutline } from "@/lib/tree-editor/tree-outline";
 import { treeStore, type Project, type SavedTree } from "@/lib/tree-editor/tree-store";
 
@@ -49,6 +59,119 @@ function download(projects: Project[], trees: SavedTree[], name?: string): void 
   link.download = `syntax-trees-${slug ? `${slug}-` : ""}${new Date().toISOString().slice(0, 10)}.json`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+type TreeMenu = { id: string; at?: { x: number; y: number }; opener?: HTMLElement | null };
+
+function SortMenu({ sort, onSort }: { sort: SortKey; onSort: (key: SortKey) => void }) {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const label = SORTS.find((s) => s.key === sort)?.label;
+  return (
+    <div className="menu-anchor sort-menu">
+      <button
+        ref={trigger}
+        type="button"
+        className="tool-btn sort-trigger"
+        aria-label={`Sort by: ${label}`}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <span>{label}</span>
+        <ChevronDownIcon size={13} />
+      </button>
+      {open && (
+        <MenuPopup label="Sort by" anchor={trigger} onClose={() => setOpen(false)} className="menu-narrow">
+          {SORTS.map(({ key, label }) => (
+            <MenuItem key={key} checked={sort === key} icon={sort === key && <CheckIcon size={14} />} onSelect={() => onSort(key)}>
+              {label}
+            </MenuItem>
+          ))}
+        </MenuPopup>
+      )}
+    </div>
+  );
+}
+
+function MoreMenu({ label, children }: { label: string; children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  return (
+    <div className="menu-anchor">
+      <button
+        ref={trigger}
+        type="button"
+        className="tool-btn icon-only"
+        aria-label={label}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <MoreIcon size={16} />
+      </button>
+      {open && (
+        <MenuPopup label={label} anchor={trigger} onClose={() => setOpen(false)}>
+          {children}
+        </MenuPopup>
+      )}
+    </div>
+  );
+}
+
+function Tile({
+  tree,
+  meta,
+  inEditor,
+  menu,
+  onMenu,
+  onOpen,
+  children,
+}: {
+  tree: SavedTree;
+  meta: string;
+  inEditor: boolean;
+  menu: TreeMenu | null;
+  onMenu: (menu: TreeMenu | null) => void;
+  onOpen: () => void;
+  children: React.ReactNode;
+}) {
+  const more = useRef<HTMLButtonElement>(null);
+  return (
+    <li
+      className="tile"
+      data-menu-open={menu ? true : undefined}
+      onContextMenu={(e) => {
+        e.preventDefault();
+        onMenu({ id: tree.id, at: { x: e.clientX, y: e.clientY }, opener: e.currentTarget.querySelector<HTMLElement>(".tile-open") });
+      }}
+    >
+      <button type="button" className="tile-open" onClick={onOpen}>
+        <span className="tile-preview">
+          <TreePreview source={tree.source} />
+        </span>
+        <span className="tile-title">{tree.title}</span>
+        <span className="tile-meta">{meta}</span>
+      </button>
+      {inEditor && <span className="tile-tag">In editor</span>}
+      <button
+        ref={more}
+        type="button"
+        className="tile-more"
+        aria-label={`Actions for “${tree.title}”`}
+        aria-haspopup="menu"
+        aria-expanded={menu ? !menu.at : false}
+        onClick={() => onMenu(menu && !menu.at ? null : { id: tree.id })}
+      >
+        <MoreIcon size={16} />
+      </button>
+      {menu && !menu.at && (
+        <MenuPopup label={`Actions for “${tree.title}”`} anchor={more} onClose={() => onMenu(null)}>
+          {children}
+        </MenuPopup>
+      )}
+    </li>
+  );
 }
 
 const TreePreview = memo(function TreePreview({ source }: { source: string }) {
@@ -162,6 +285,221 @@ export default function TreeGallery() {
   );
   const total = trees?.length ?? 0;
   const ready = trees !== null && projects !== null && project !== null;
+
+  const nav = useAppNav();
+  const [treeMenu, setTreeMenu] = useState<TreeMenu | null>(null);
+
+  const openInEditor = async (tree: SavedTree) => {
+    if (await open(tree)) router.push("/");
+  };
+  const startExample = async () => {
+    if (await start(EXAMPLE_TREE.source, EXAMPLE_TREE.sentence)) router.push("/");
+  };
+
+  if (FLAGS.standardEditor) {
+    const menuTree = treeMenu && trees?.find((t) => t.id === treeMenu.id);
+    const treeMenuItems = menuTree && (
+      <>
+        <MenuItem icon={<FileIcon size={14} />} onSelect={() => openInEditor(menuTree)}>
+          Open
+        </MenuItem>
+        <MenuItem icon={<PencilIcon size={14} />} onSelect={async () => replaceTree(await rename(menuTree))}>
+          Rename
+        </MenuItem>
+        <MenuItem icon={<FolderMoveIcon size={14} />} onSelect={async () => replaceTree(await move(menuTree))}>
+          Move to…
+        </MenuItem>
+        <MenuItem
+          icon={<DownloadIcon size={14} />}
+          onSelect={() => download(projects?.filter((p) => p.id === menuTree.projectId) ?? [], [menuTree], menuTree.title)}
+        >
+          Download
+        </MenuItem>
+        <MenuSeparator />
+        <MenuItem icon={<TrashIcon size={14} />} danger onSelect={() => removeTree(menuTree)}>
+          Delete
+        </MenuItem>
+      </>
+    );
+
+    return (
+      <div className="app gallery-std">
+        <header className="appbar">
+          <nav className="appbar-start" aria-label="Main">
+            {nav}
+          </nav>
+          <div className="appbar-doc">
+            {total > 0 && (
+              <label className="appbar-search">
+                <SearchIcon size={14} />
+                <input
+                  type="search"
+                  placeholder="Search all trees"
+                  aria-label="Search trees in all projects"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+                {query && (
+                  <button type="button" className="appbar-search-clear" aria-label="Clear search" onClick={() => setQuery("")}>
+                    <CloseIcon size={12} />
+                  </button>
+                )}
+              </label>
+            )}
+          </div>
+          <div className="appbar-end">
+            <ThemeToggle />
+          </div>
+        </header>
+
+        {failed ? (
+          <div className="gallery-main">
+            <p className="gallery-note">
+              Your saved trees couldn&apos;t be read. The data in this browser&apos;s storage isn&apos;t in a format this app understands.
+            </p>
+          </div>
+        ) : !ready ? (
+          <div className="gallery-body" />
+        ) : (
+          <div className="gallery-body">
+            <aside className="rail" aria-labelledby="rail-head">
+              <h2 className="rail-head" id="rail-head">
+                Projects
+              </h2>
+              <ul className="rail-list">
+                {projects.map((p) => {
+                  const selected = !search && p.id === project.id;
+                  return (
+                    <li key={p.id}>
+                      <button type="button" className="rail-item" aria-current={selected ? "true" : undefined} onClick={() => show(p.id)}>
+                        <FolderIcon size={15} filled={selected} />
+                        <span className="rail-item-name">{p.name}</span>
+                        <span className="rail-item-count">{counts.get(p.id) ?? 0}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+                <li>
+                  <button type="button" className="rail-item rail-add" onClick={createProject}>
+                    <PlusIcon size={15} />
+                    <span className="rail-item-name">New project</span>
+                  </button>
+                </li>
+              </ul>
+              <div className="rail-foot">
+                {total > 0 && (
+                  <button type="button" className="rail-item" title="All projects as one JSON file" onClick={() => download(projects, trees)}>
+                    <DownloadIcon size={15} />
+                    <span className="rail-item-name">Download backup</span>
+                  </button>
+                )}
+                <p className="rail-note">Saved in this browser only</p>
+              </div>
+            </aside>
+
+            <main className="gallery-main">
+              <div className="rail-picker">
+                <select className="text-field select-field" aria-label="Project" value={project.id} onChange={(e) => show(e.target.value)}>
+                  {projects.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name} ({counts.get(p.id) ?? 0})
+                    </option>
+                  ))}
+                </select>
+                <button type="button" className="tool-btn icon-only" aria-label="New project" title="New project" onClick={createProject}>
+                  <PlusIcon size={16} />
+                </button>
+              </div>
+
+              <div className="gallery-head">
+                <h1 className={search ? "gallery-title" : "gallery-title in-project"}>{search ? `Results for “${query.trim()}”` : project.name}</h1>
+                <span className="gallery-count">{plural(search ? shown.length : inProject.length, "tree")}</span>
+                {!search && (
+                  <MoreMenu label={`Project “${project.name}” actions`}>
+                    <MenuItem icon={<PencilIcon size={14} />} onSelect={() => renameProject(project)}>
+                      Rename project
+                    </MenuItem>
+                    {inProject.length > 0 && (
+                      <MenuItem icon={<DownloadIcon size={14} />} onSelect={() => download([project], inProject, project.name)}>
+                        Download project backup
+                      </MenuItem>
+                    )}
+                    {total > 0 && (
+                      <MenuItem icon={<DownloadIcon size={14} />} onSelect={() => download(projects, trees)}>
+                        Download all projects
+                      </MenuItem>
+                    )}
+                    <MenuSeparator />
+                    <MenuItem icon={<TrashIcon size={14} />} danger onSelect={() => deleteProject(project, inProject.length)}>
+                      Delete project
+                    </MenuItem>
+                  </MoreMenu>
+                )}
+                {shown.length > 1 && <SortMenu sort={sort} onSort={setSort} />}
+              </div>
+
+              {!search && (
+                <div className="start-row">
+                  <button type="button" className="start-tile" onClick={startNew}>
+                    <span className="start-icon primary">
+                      <PlusIcon size={18} />
+                    </span>
+                    <span className="start-text">
+                      <span className="start-label">New tree</span>
+                      <span className="start-hint">Start from an empty editor</span>
+                    </span>
+                  </button>
+                  <button type="button" className="start-tile" onClick={startExample}>
+                    <span className="start-icon">
+                      <TreeIcon size={18} />
+                    </span>
+                    <span className="start-text">
+                      <span className="start-label">Start from example</span>
+                      <span className="start-hint">A finished tree to edit or learn from</span>
+                    </span>
+                  </button>
+                </div>
+              )}
+
+              {shown.length === 0 ? (
+                <p className="gallery-note">
+                  {search ? `No trees in any project match “${query.trim()}”.` : `Nothing in ${project.name} yet. Start a tree and press Save to file it here.`}
+                </p>
+              ) : (
+                <ul className="tile-grid">
+                  {shown.map((tree) => (
+                    <Tile
+                      key={tree.id}
+                      tree={tree}
+                      meta={`${search ? `${projectName(tree.projectId)} · ` : ""}${
+                        sort === "updatedAt" ? `Edited ${formatDate(tree.updatedAt)}` : `Created ${formatDate(tree.createdAt)}`
+                      }`}
+                      inEditor={tree.id === openTree?.id}
+                      menu={treeMenu?.id === tree.id ? treeMenu : null}
+                      onMenu={setTreeMenu}
+                      onOpen={() => openInEditor(tree)}
+                    >
+                      {treeMenuItems}
+                    </Tile>
+                  ))}
+                </ul>
+              )}
+              {treeMenu?.at && menuTree && (
+                <MenuPopup
+                  label={`Actions for “${menuTree.title}”`}
+                  at={treeMenu.at}
+                  anchor={{ current: treeMenu.opener ?? null }}
+                  onClose={() => setTreeMenu(null)}
+                >
+                  {treeMenuItems}
+                </MenuPopup>
+              )}
+            </main>
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="app gallery">

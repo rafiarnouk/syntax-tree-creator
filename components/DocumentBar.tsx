@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useProjects, useSessionState, useWorkspace } from "@/components/Workspace";
-import { FileIcon, FolderIcon, PencilIcon, PlusIcon, SaveIcon, SparkIcon } from "@/components/icons";
+import { FileIcon, FolderIcon, PencilIcon, PlusIcon, SaveIcon, TreeIcon } from "@/components/icons";
 import { EXAMPLE_TREE } from "@/lib/tree-editor/editor";
 
 const STATUS = {
@@ -55,24 +55,22 @@ export function DocumentTitle() {
   );
 }
 
-// New / Example / Save; `children` adds controls before them.
-export function DocumentActions({ children }: { children?: React.ReactNode }) {
+export function DocumentActions({ primarySave = true }: { primarySave?: boolean }) {
   const { save, start } = useWorkspace();
   const { status } = useSessionState();
 
   return (
     <div className="doc-actions">
-      {children}
       <button className="btn ghost" type="button" title="Start a new, empty tree" onClick={() => start("", "")}>
         <PlusIcon size={15} />
         <span>New</span>
       </button>
       <button className="btn ghost" type="button" title="Load the example tree" onClick={() => start(EXAMPLE_TREE.source, EXAMPLE_TREE.sentence)}>
-        <SparkIcon size={15} />
+        <TreeIcon size={15} />
         <span>Example</span>
       </button>
       <button
-        className="btn primary"
+        className={primarySave ? "btn primary" : "btn"}
         id="saveBtn"
         type="button"
         disabled={status === "saved"}
@@ -83,14 +81,5 @@ export function DocumentActions({ children }: { children?: React.ReactNode }) {
         <span>Save</span>
       </button>
     </div>
-  );
-}
-
-export default function DocumentBar({ className = "", children }: { className?: string; children?: React.ReactNode }) {
-  return (
-    <header className={`doc-bar ${className}`}>
-      <DocumentTitle />
-      <DocumentActions>{children}</DocumentActions>
-    </header>
   );
 }

@@ -35,3 +35,10 @@ npm-debug.log*
 *.njsproj
 *.sln
 *.sw?
+
+# Impeccable ephemeral run artifacts
+.impeccable/critique/*
+!.impeccable/critique/ignore.md
+.impeccable/review/
+.impeccable/questions/
+

@@ -43,6 +43,8 @@ Other bracket-notation tree tools treat the input as a plain text box. This one 
 
 - The name is **Syntax Tree Creator**. There is no logo or favicon.
 - **The tree rendering itself must stay as it is.** Interface work should not change how trees are drawn.
+- **The fonts stay:** Boldonse for the wordmark, Host Grotesk for the interface, IBM Plex Mono for notation.
+- **The editor should read as a standard design or editing tool**, in the conventions of Figma and Photoshop: docked panels, a canvas, compact toolbars. It should not look like an AI-generated app, and it should not borrow a themed visual world from outside the category.
 
 ## Evidence on Hand
 

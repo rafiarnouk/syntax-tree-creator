@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import MergeBuilderApp from "@/components/MergeBuilderApp";
-import NavBar, { type BuilderMode } from "@/components/NavBar";
+import NavBar, { NavBrand, NavTabs, type BuilderMode } from "@/components/NavBar";
 import PromptDialog, { type ProjectChoice, type PromptRequest, type PromptResult } from "@/components/PromptDialog";
 import TreeEditorApp from "@/components/TreeEditorApp";
 import { FLAGS } from "@/feature-flags";
@@ -35,6 +35,7 @@ interface ProjectsState {
 
 const WorkspaceContext = createContext<WorkspaceActions | null>(null);
 const ProjectsContext = createContext<ProjectsState | null>(null);
+const AppNavContext = createContext<React.ReactNode>(null);
 
 export function useWorkspace(): WorkspaceActions {
   const actions = useContext(WorkspaceContext);
@@ -48,6 +49,11 @@ export function useProjects(): ProjectsState {
   return state;
 }
 
+// The brand and tabs, for pages that draw their own app bar.
+export function useAppNav(): React.ReactNode {
+  return useContext(AppNavContext);
+}
+
 export function useSessionState() {
   const { session } = useWorkspace();
   return useSyncExternalStore(session.subscribe, session.getState, session.getState);
@@ -56,7 +62,8 @@ export function useSessionState() {
 // Lives in the root layout so both builders stay mounted, and keep their work,
 // while another route such as the gallery is showing.
 export default function Workspace({ children }: { children: React.ReactNode }) {
-  const inBuilder = usePathname() === "/";
+  const pathname = usePathname();
+  const inBuilder = pathname === "/";
   const [mode, setMode] = useState<BuilderMode>("topdown");
   const [session] = useState(() => new TreeSession(treeStore));
   const [prompt, setPrompt] = useState<{ request: PromptRequest; resolve: (result: PromptResult | null) => void } | null>(null);
@@ -187,13 +194,21 @@ export default function Workspace({ children }: { children: React.ReactNode }) {
 
   const attach = useCallback((editor: TreeEditor) => void session.attach(editor), [session]);
 
+  const nav = (
+    <>
+      <NavBrand />
+      <NavTabs mode={mode} onModeChange={setMode} />
+    </>
+  );
+  const ownAppBar = FLAGS.standardEditor && ((inBuilder && mode === "topdown") || pathname === "/trees");
+
   return (
     <WorkspaceContext.Provider value={actions}>
       <ProjectsContext.Provider value={projectsState}>
-        <NavBar mode={mode} onModeChange={setMode} />
-        <TreeEditorApp hidden={!inBuilder || mode !== "topdown"} onReady={attach} />
+        {!ownAppBar && <NavBar mode={mode} onModeChange={setMode} />}
+        <TreeEditorApp hidden={!inBuilder || mode !== "topdown"} onReady={attach} nav={nav} />
         {FLAGS.bottomUpBuilder && <MergeBuilderApp hidden={!inBuilder || mode !== "bottomup"} />}
-        {children}
+        <AppNavContext.Provider value={nav}>{children}</AppNavContext.Provider>
         {prompt && (
           <PromptDialog
             request={prompt.request}

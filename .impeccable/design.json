@@ -1,37 +1,67 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T17:04:34.456Z",
+  "generatedAt": "2026-12-21T19:34:24.082Z",
   "title": "Design System: Syntax Tree Creator",
   "extensions": {
     "colorMeta": {
-      "ink-blue": {
+      "mint": {
         "role": "primary",
-        "displayName": "Ink Blue",
-        "canonical": "oklch(54.8% 0.125 246.0)",
+        "displayName": "Mint",
+        "canonical": "oklch(83.5% 0.153 156.0)",
         "tonalRamp": [
-          "#000c1a",
-          "#002744",
-          "#024571",
-          "#14669f",
-          "#3e88c4",
-          "#6dabe1",
-          "#9bcffe",
-          "#e2f1fe"
+          "#000f05",
+          "#062d19",
+          "#174e30",
+          "#2a714a",
+          "#3d9665",
+          "#52be81",
+          "#68e69e",
+          "#c5ffd9"
         ]
       },
-      "cream-base": {
-        "role": "neutral",
-        "displayName": "Cream Base",
-        "canonical": "var(--base) = #fdf7e2",
+      "mint-strong": {
+        "role": "primary",
+        "displayName": "Mint Strong",
+        "canonical": "var(--accent-strong) = #128049 (light), #67e69e (dark)",
         "tonalRamp": [
-          "#0c0b08",
-          "#262521",
-          "#44423c",
-          "#646159",
-          "#858277",
-          "#a9a597",
-          "#cec9b8",
-          "#f4efda"
+          "#001005",
+          "#002e16",
+          "#02502a",
+          "#057441",
+          "#409663",
+          "#70b889",
+          "#9edab1",
+          "#ccfddb"
+        ]
+      },
+      "mint-ink": {
+        "role": "primary",
+        "displayName": "Mint Ink",
+        "canonical": "oklch(14.5% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "grey-base": {
+        "role": "neutral",
+        "displayName": "Grey Base",
+        "canonical": "var(--base) = #f5f5f5",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
         ]
       },
       "paper-white": {
@@ -49,79 +79,79 @@
           "#eeeeee"
         ]
       },
-      "cream-light": {
+      "grey-light": {
         "role": "neutral",
-        "displayName": "Cream Light",
+        "displayName": "Grey Light",
         "canonical": "oklab(from var(--base) calc(l + 0.0147) calc(a * 0.47) calc(b * 0.47))",
         "tonalRamp": [
-          "#0c0b0a",
-          "#262523",
-          "#43423f",
-          "#62615d",
-          "#84827d",
-          "#a7a59e",
-          "#cbc9c1",
-          "#f1eee5"
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
         ]
       },
-      "cream-deep": {
+      "grey-deep": {
         "role": "neutral",
-        "displayName": "Cream Deep",
-        "canonical": "oklab(from var(--base) calc(l - 0.0287) calc(a * 0.78) calc(b * 0.78))",
+        "displayName": "Grey Deep",
+        "canonical": "oklab(from var(--base) calc(l - 0.015) calc(a * 0.78) calc(b * 0.78))",
         "tonalRamp": [
-          "#0c0b09",
-          "#262522",
-          "#43423d",
-          "#63615a",
-          "#858279",
-          "#a8a59a",
-          "#cdc9bb",
-          "#f3eede"
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
         ]
       },
-      "cream-rule": {
+      "grey-rule": {
         "role": "neutral",
-        "displayName": "Cream Rule",
-        "canonical": "oklab(from var(--base) calc(l - 0.0922) a b)",
+        "displayName": "Grey Rule",
+        "canonical": "oklab(from var(--base) calc(l - 0.065) a b)",
         "tonalRamp": [
-          "#0c0b08",
-          "#262520",
-          "#44423b",
-          "#646157",
-          "#868375",
-          "#a9a595",
-          "#cec9b6",
-          "#f4efdb"
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
         ]
       },
-      "slate-ink": {
+      "ink": {
         "role": "neutral",
-        "displayName": "Slate Ink",
-        "canonical": "oklch(30.9% 0.052 219.7)",
+        "displayName": "Ink",
+        "canonical": "oklch(23.5% 0.000 89.9)",
         "tonalRamp": [
-          "#000e13",
-          "#012a35",
-          "#214853",
-          "#466771",
-          "#6c8891",
-          "#92aab1",
-          "#bacdd3",
-          "#e4f1f6"
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
         ]
       },
-      "slate-muted": {
+      "muted": {
         "role": "neutral",
-        "displayName": "Slate Muted",
-        "canonical": "oklch(52.3% 0.028 219.1)",
+        "displayName": "Muted",
+        "canonical": "oklch(52.8% 0.000 89.9)",
         "tonalRamp": [
-          "#040d10",
-          "#1a282c",
-          "#34454b",
-          "#50656c",
-          "#72868d",
-          "#96a9af",
-          "#bdccd1",
-          "#e4f1f5"
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
         ]
       },
       "signal-red": {
@@ -233,11 +263,19 @@
     "typographyMeta": {
       "brand": {
         "displayName": "Brand",
-        "purpose": "The navbar name only."
+        "purpose": "The global navbar name. Legacy only (standardEditor off)."
+      },
+      "brand-appbar": {
+        "displayName": "Brand, app bar",
+        "purpose": "The name at the left of the app bar on both routes."
       },
       "page-title": {
         "displayName": "Page title",
-        "purpose": "Page-level headings such as the My trees project title."
+        "purpose": "The old My trees heading. Legacy only (standardEditor off)."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "The project name or search results heading on My trees."
       },
       "title": {
         "displayName": "Title",
@@ -245,15 +283,19 @@
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Hints, descriptions, dialog text, card metadata."
+        "purpose": "Hints, descriptions, dialog text, tile meta, empty-state lines."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Buttons, tabs, segmented options, fields."
+        "purpose": "Buttons, tabs, pane tools, menu items, rail items, fields."
+      },
+      "pane-title": {
+        "displayName": "Pane title",
+        "purpose": "Bracket notation and Tree in the pane bars."
       },
       "overline": {
         "displayName": "Overline",
-        "purpose": "Uppercase pane and field labels, status chips."
+        "purpose": "Uppercase dialog field labels, status chips."
       },
       "code": {
         "displayName": "Code",
@@ -268,64 +310,71 @@
       {
         "name": "ambient",
         "value": "0 1px 2px oklab(from var(--base) 0.4 calc(a * 2) calc(b * 2) / 0.06), 0 10px 28px oklab(from var(--base) 0.4 calc(a * 2) calc(b * 2) / 0.08)",
-        "purpose": "Dialogs, popovers, hovered tree cards (--shadow)."
-      },
-      {
-        "name": "float",
-        "value": "0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.07)",
-        "purpose": "Frosted pills over the panes."
+        "purpose": "Every menu (Export, sort, project and tile ⋯, right-click), shortcuts popover, dialogs (--shadow)."
       },
       {
         "name": "selected-segment",
         "value": "0 0 0 1px var(--border), 0 1px 3px rgba(0,0,0,0.08)",
-        "purpose": "Active navbar tab and segmented option."
+        "purpose": "Legacy navbar tab and segmented option (standardEditor: false) only."
       },
       {
         "name": "resting-card",
         "value": "0 1px 2px rgba(0,0,0,0.05)",
-        "purpose": "Tree cards before hover."
+        "purpose": "Legacy tree cards (standardEditor: false) only."
       },
       {
-        "name": "focus-glow",
-        "value": "0 0 0 3px rgba(var(--accent-rgb), 0.14)",
-        "purpose": "Sentence float while focused."
+        "name": "legacy-float",
+        "value": "0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.07)",
+        "purpose": "Legacy floating pills (standardEditor: false) only."
       }
     ],
     "glass": [
       {
-        "name": "float",
-        "value": "background: color-mix(in srgb, var(--surface) 72%, transparent); backdrop-filter: blur(14px) saturate(150%)"
+        "name": "navbar",
+        "value": "background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px) saturate(140%)",
+        "purpose": "Legacy global navbar (standardEditor: false) only."
       },
       {
-        "name": "navbar",
-        "value": "background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px) saturate(140%)"
+        "name": "legacy-float",
+        "value": "background: color-mix(in srgb, var(--surface) 72%, transparent); backdrop-filter: blur(14px) saturate(150%)",
+        "purpose": "Legacy floating pills (standardEditor: false) only."
       }
     ],
     "motion": [
       {
         "name": "hover",
         "value": "0.15s ease",
-        "purpose": "Colour and opacity changes on hover."
+        "purpose": "Colour, border and opacity changes on hover."
       },
       {
-        "name": "card-lift",
-        "value": "0.18s ease",
-        "purpose": "Tree card translateY(-2px) and shadow."
+        "name": "menu-in",
+        "value": "pop-fade-in, 0.12s ease",
+        "purpose": "Export menu opening."
+      },
+      {
+        "name": "well-darken",
+        "value": "background-color 0.15s ease to color-mix(in srgb, var(--surface-3) 92%, var(--ink))",
+        "purpose": "Preview wells and start tiles on hover; no lift."
+      },
+      {
+        "name": "tile-more-reveal",
+        "value": "opacity 0.12s ease",
+        "purpose": "Tile ⋯ button appearing on hover or focus."
       },
       {
         "name": "pop-fade-in",
         "value": "opacity 0 to 1, 0.2s ease",
-        "purpose": "Status chips, highlights, cards on creation."
+        "purpose": "Status chips and highlights on creation."
       },
       {
         "name": "float-in",
         "value": "opacity 0 and translateY(6px) to rest, 0.18s ease",
-        "purpose": "Relations legend appearing in a float bar."
+        "purpose": "Relations legend appearing on the canvas."
       },
       {
         "name": "app-in",
         "value": "opacity 0 to 1, 0.2s",
-        "purpose": "Route switch between builder and My trees."
+        "purpose": "Route switch between editor and My trees."
       },
       {
         "name": "press",
@@ -340,16 +389,20 @@
     ],
     "breakpoints": [
       {
-        "name": "tabs-compact",
-        "value": "560px"
+        "name": "appbar-ghost-icons",
+        "value": "1100px"
+      },
+      {
+        "name": "panes-stack",
+        "value": "760px (also: My trees rail becomes a select, search drops to a second app-bar row, start tiles stack, grid goes to 2 columns)"
       },
       {
         "name": "brand-hidden",
         "value": "640px"
       },
       {
-        "name": "panes-stack",
-        "value": "760px"
+        "name": "save-icon-tabs-compact",
+        "value": "560px"
       },
       {
         "name": "pane-tools-compact",
@@ -359,102 +412,144 @@
   },
   "components": [
     {
-      "name": "Default Button",
+      "name": "Outlined Button",
       "kind": "button",
-      "refersTo": "button",
-      "description": "Resting secondary action: white with a rule border.",
-      "html": "<button class=\"ds-btn\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg> Example</button>",
-      "css": ".ds-btn{--base:#fdf7e2;--surface:#fff;--surface-2:#fffcf2;--surface-3:#f2eddd;--ink:#073642;--muted:#586e75;--border:#ded9c4;--accent:#2176b5;--accent-ink:#fff;--accent-rgb:33,118,181;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;font-size:.85rem;font-weight:500;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--ink);cursor:pointer;transition:background-color .15s ease}.ds-btn:hover{background:var(--surface-3)}.ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ds-btn:active{transform:scale(.97)}"
+      "refersTo": "app-bar-button",
+      "description": "Default button; Save in the editor app bar.",
+      "html": "<button class=\"ds-btn\">Save</button>",
+      "css": ".ds-btn{--base:#f5f5f5;--surface:#fff;--surface-2:#fafafa;--surface-3:#f0f0f0;--ink:#1e1e1e;--muted:#6b6b6b;--border:#dfdfdf;--accent:#67e69e;--accent-ink:#0a0a0a;--accent-strong:#128049;--accent-rgb:103,230,158;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;font-size:.8rem;font-weight:500;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:5px;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--ink);transition:background-color .15s ease}.ds-btn:hover{background:var(--surface-3)}.ds-btn:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}.ds-btn:active{transform:scale(.97)}.ds-btn:disabled{opacity:.45;cursor:default}"
     },
     {
       "name": "Primary Button",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "The one committing action in view, such as Save.",
-      "html": "<button class=\"ds-btn-primary\">Save</button>",
-      "css": ".ds-btn-primary{--base:#fdf7e2;--surface:#fff;--surface-2:#fffcf2;--surface-3:#f2eddd;--ink:#073642;--muted:#586e75;--border:#ded9c4;--accent:#2176b5;--accent-ink:#fff;--accent-rgb:33,118,181;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;font-size:.85rem;font-weight:500;display:inline-flex;align-items:center;height:34px;padding:0 14px;border:1px solid var(--accent);border-radius:9px;background:var(--accent);color:var(--accent-ink);box-shadow:0 1px 2px rgba(var(--accent-rgb),.35);cursor:pointer}.ds-btn-primary:hover{background:color-mix(in srgb,var(--accent) 86%,var(--ink))}.ds-btn-primary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ds-btn-primary:active{transform:scale(.97)}"
+      "refersTo": "app-bar-export",
+      "description": "The one committing action in view; Export in the editor.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/></svg><span>Export</span><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 9l6 6 6-6\"/></svg></button>",
+      "css": ".ds-btn-primary{--base:#f5f5f5;--surface:#fff;--surface-2:#fafafa;--surface-3:#f0f0f0;--ink:#1e1e1e;--muted:#6b6b6b;--border:#dfdfdf;--accent:#67e69e;--accent-ink:#0a0a0a;--accent-strong:#128049;--accent-rgb:103,230,158;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;font-size:.8rem;font-weight:500;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:5px;cursor:pointer;padding:0 7px 0 10px;border:1px solid transparent;background:var(--accent);color:var(--accent-ink)}.ds-btn-primary:hover{background:color-mix(in srgb,var(--accent) 86%,var(--ink))}.ds-btn-primary:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}.ds-btn-primary:active{transform:scale(.97)}"
     },
     {
       "name": "Ghost Button",
       "kind": "button",
-      "refersTo": "button-ghost",
-      "description": "Default control inside floats: no fill until hovered.",
-      "html": "<button class=\"ds-btn-ghost\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg> New</button>",
-      "css": ".ds-btn-ghost{--base:#fdf7e2;--surface:#fff;--surface-2:#fffcf2;--surface-3:#f2eddd;--ink:#073642;--muted:#586e75;--border:#ded9c4;--accent:#2176b5;--accent-ink:#fff;--accent-rgb:33,118,181;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;font-size:.85rem;font-weight:500;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}.ds-btn-ghost:hover{background:var(--surface-3);color:var(--ink)}.ds-btn-ghost:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ds-btn-ghost:active{transform:scale(.97)}"
+      "refersTo": "app-bar-button-ghost",
+      "description": "New and Example in the app bar: no fill until hovered.",
+      "html": "<button class=\"ds-btn-ghost\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg><span>New</span></button>",
+      "css": ".ds-btn-ghost{--base:#f5f5f5;--surface:#fff;--surface-2:#fafafa;--surface-3:#f0f0f0;--ink:#1e1e1e;--muted:#6b6b6b;--border:#dfdfdf;--accent:#67e69e;--accent-ink:#0a0a0a;--accent-strong:#128049;--accent-rgb:103,230,158;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;font-size:.8rem;font-weight:500;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:5px;cursor:pointer;border:1px solid transparent;background:transparent;color:var(--muted)}.ds-btn-ghost:hover{background:var(--surface-3);color:var(--ink)}.ds-btn-ghost:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}.ds-btn-ghost:active{transform:scale(.97)}"
     },
     {
-      "name": "Navbar Tabs",
+      "name": "App Bar",
       "kind": "nav",
-      "refersTo": "nav-tab",
-      "description": "Builder and My trees switch in the navbar; current tab is a lifted white segment.",
-      "html": "<nav class=\"ds-tabs\"><a class=\"ds-tab\" aria-current=\"page\" href=\"#\">Top-down</a><a class=\"ds-tab\" href=\"#\">My trees</a></nav>",
-      "css": ".ds-tabs{--base:#fdf7e2;--surface:#fff;--surface-2:#fffcf2;--surface-3:#f2eddd;--ink:#073642;--muted:#586e75;--border:#ded9c4;--accent:#2176b5;--accent-ink:#fff;--accent-rgb:33,118,181;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;display:inline-flex;gap:2px;padding:3px;background:var(--surface-3);border:1px solid var(--border);border-radius:11px}.ds-tab{font-size:.85rem;font-weight:500;display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:8px;color:var(--muted);text-decoration:none}.ds-tab:hover{color:var(--ink)}.ds-tab[aria-current=page]{background:var(--surface);color:var(--accent);box-shadow:0 0 0 1px var(--border),0 1px 3px rgba(0,0,0,.08)}.ds-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}"
+      "refersTo": "app-bar",
+      "description": "The editor's 44px top bar: brand and tabs, centred title, actions.",
+      "html": "<header class=\"ds-appbar\"><div class=\"ds-start\"><b class=\"ds-brand\">Syntax Tree Creator</b><a class=\"ds-tab\" aria-current=\"page\" href=\"#\">Tree editor</a><a class=\"ds-tab\" href=\"#\">My trees</a></div><div class=\"ds-doc\">Passive clause <span class=\"ds-status\">Saved</span></div><div class=\"ds-end\"><button class=\"ds-g\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg>New</button><button class=\"ds-o\">Save</button><button class=\"ds-p\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/></svg>Export<svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 9l6 6 6-6\"/></svg></button></div></header>",
+      "css": ".ds-appbar{--base:#f5f5f5;--surface:#fff;--surface-2:#fafafa;--surface-3:#f0f0f0;--ink:#1e1e1e;--muted:#6b6b6b;--border:#dfdfdf;--accent:#67e69e;--accent-ink:#0a0a0a;--accent-strong:#128049;--accent-rgb:103,230,158;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;height:44px;padding:0 8px 0 16px;background:var(--surface);border-bottom:1px solid var(--border);color:var(--ink)}.ds-start,.ds-end{display:flex;align-items:center;gap:2px}.ds-brand{font-family:Boldonse,\"IBM Plex Serif\",serif;font-weight:400;font-size:.74rem;margin-right:12px}.ds-tab{font-size:.8rem;font-weight:500;display:inline-flex;align-items:center;height:28px;padding:0 9px;border-radius:5px;color:var(--muted);text-decoration:none}.ds-tab:hover,.ds-tab[aria-current=page]{background:var(--surface-3);color:var(--ink)}.ds-doc{justify-self:center;font-size:.84rem;font-weight:600}.ds-status{margin-left:6px;font-size:.74rem;font-weight:500;color:var(--success)}.ds-end button{font:inherit;font-size:.8rem;font-weight:500;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:5px;cursor:pointer}.ds-g{border:1px solid transparent;background:transparent;color:var(--muted)}.ds-g:hover{background:var(--surface-3);color:var(--ink)}.ds-o{margin-left:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink)}.ds-o:hover{background:var(--surface-3)}.ds-p{margin-left:4px;border:1px solid transparent;background:var(--accent);color:var(--accent-ink)}.ds-tab:focus-visible,.ds-end button:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}"
     },
     {
-      "name": "Segmented Control",
+      "name": "Export Menu",
       "kind": "custom",
-      "refersTo": "segmented",
-      "description": "Sort and view switches on a Cream Light track.",
-      "html": "<div class=\"ds-seg\"><button aria-pressed=\"true\">Last edited</button><button aria-pressed=\"false\">Name</button></div>",
-      "css": ".ds-seg{--base:#fdf7e2;--surface:#fff;--surface-2:#fffcf2;--surface-3:#f2eddd;--ink:#073642;--muted:#586e75;--border:#ded9c4;--accent:#2176b5;--accent-ink:#fff;--accent-rgb:33,118,181;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;display:inline-flex;gap:2px;padding:3px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px}.ds-seg button{font:inherit;font-size:.82rem;font-weight:500;height:30px;padding:0 12px;border:none;border-radius:7px;background:transparent;color:var(--muted);cursor:pointer}.ds-seg button:hover{color:var(--ink)}.ds-seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--border),0 1px 3px rgba(0,0,0,.08)}.ds-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ds-seg button:active{transform:scale(.97)}"
+      "refersTo": "menu",
+      "description": "Two-line menu under Export; the only docked UI with a shadow.",
+      "html": "<div class=\"ds-menu\" role=\"menu\"><button class=\"ds-mi\" role=\"menuitem\"><span>PNG image</span><small>For slides and documents</small></button><button class=\"ds-mi\" role=\"menuitem\"><span>SVG</span><small>Sharp at any size</small></button></div>",
+      "css": ".ds-menu{--base:#f5f5f5;--surface:#fff;--surface-2:#fafafa;--surface-3:#f0f0f0;--ink:#1e1e1e;--muted:#6b6b6b;--border:#dfdfdf;--accent:#67e69e;--accent-ink:#0a0a0a;--accent-strong:#128049;--accent-rgb:103,230,158;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;display:inline-flex;flex-direction:column;min-width:220px;padding:4px;background:var(--surface);border:1px solid var(--border);border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 28px rgba(0,0,0,.08)}.ds-mi{font:inherit;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 10px;border:none;border-radius:4px;background:transparent;color:var(--ink);text-align:left;cursor:pointer}.ds-mi span{font-size:.84rem;font-weight:500}.ds-mi small{font-size:.74rem;color:var(--muted)}.ds-mi:hover,.ds-mi:focus-visible{background:var(--surface-3);outline:none}.ds-mi:active{background:var(--border)}"
     },
     {
-      "name": "Text Field",
+      "name": "Pane Bar",
+      "kind": "custom",
+      "refersTo": "pane-bar",
+      "description": "36px bar over each pane: title left, 26px borderless tools right.",
+      "html": "<div class=\"ds-pane-bar\"><h2>Tree</h2><button class=\"ds-tool\">&minus;</button><button class=\"ds-tool ds-pct\">100%</button><button class=\"ds-tool\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg></button><button class=\"ds-tool\">Fit</button></div>",
+      "css": ".ds-pane-bar{--base:#f5f5f5;--surface:#fff;--surface-2:#fafafa;--surface-3:#f0f0f0;--ink:#1e1e1e;--muted:#6b6b6b;--border:#dfdfdf;--accent:#67e69e;--accent-ink:#0a0a0a;--accent-strong:#128049;--accent-rgb:103,230,158;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;display:flex;align-items:center;gap:2px;width:420px;height:36px;padding:0 6px 0 14px;background:var(--surface);border-bottom:1px solid var(--border)}.ds-pane-bar h2{margin:0 auto 0 0;font-size:.76rem;font-weight:600;color:var(--ink)}.ds-tool{font:inherit;font-size:.76rem;font-weight:500;display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 8px;border:none;border-radius:4px;background:transparent;color:var(--muted);cursor:pointer}.ds-tool:hover{background:var(--surface-3);color:var(--ink)}.ds-tool:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}.ds-tool:active{transform:scale(.93)}.ds-pct{min-width:46px;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Sentence Row",
       "kind": "input",
-      "refersTo": "text-field",
-      "description": "Dialog and search input; focus outline sits inside the border.",
-      "html": "<input class=\"ds-field\" placeholder=\"Tree name\">",
-      "css": ".ds-field{--base:#fdf7e2;--surface:#fff;--surface-2:#fffcf2;--surface-3:#f2eddd;--ink:#073642;--muted:#586e75;--border:#ded9c4;--accent:#2176b5;--accent-ink:#fff;--accent-rgb:33,118,181;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;font-size:.86rem;height:36px;padding:6px 10px;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:7px}.ds-field::placeholder{color:var(--muted)}.ds-field:hover{border-color:color-mix(in srgb,var(--ink) 20%,var(--border))}.ds-field:focus-visible{outline:2px solid var(--accent);outline-offset:-1px}"
+      "refersTo": "sentence-row",
+      "description": "42px row under the editor pane bar with a 28px sentence field.",
+      "html": "<label class=\"ds-sent\"><span>Sentence</span><input placeholder=\"e.g. The dog might chase the cat.\"></label>",
+      "css": ".ds-sent{--base:#f5f5f5;--surface:#fff;--surface-2:#fafafa;--surface-3:#f0f0f0;--ink:#1e1e1e;--muted:#6b6b6b;--border:#dfdfdf;--accent:#67e69e;--accent-ink:#0a0a0a;--accent-strong:#128049;--accent-rgb:103,230,158;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;display:flex;align-items:center;gap:10px;width:420px;height:42px;padding:0 10px 0 14px;background:var(--surface);border-bottom:1px solid var(--border)}.ds-sent span{font-size:.76rem;color:var(--muted)}.ds-sent input{font:inherit;flex:1;min-width:0;height:28px;padding:0 8px;font-size:.86rem;color:var(--ink);background:var(--surface-2);border:1px solid var(--border);border-radius:4px;transition:border-color .15s ease,background-color .15s ease}.ds-sent input:hover{border-color:color-mix(in srgb,var(--ink) 22%,var(--border))}.ds-sent input:focus-visible,.ds-sent input:focus{background:var(--surface);border-color:var(--accent);outline:1px solid var(--accent)}"
+    },
+    {
+      "name": "Canvas and Legend",
+      "kind": "custom",
+      "refersTo": "legend-chip",
+      "description": "The tree directly on the white pane, no frame; legend chip docked bottom-left.",
+      "html": "<div class=\"ds-canvas\"><svg width=\"120\" height=\"70\" viewBox=\"0 0 120 70\" fill=\"none\" stroke=\"#1e1e1e\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M60 8L30 38M60 8L90 38M30 38L30 62M90 38L90 62\"/></svg><div class=\"ds-legend\"><span><i style=\"background:#fef08a\"></i>Selected node</span><span><i style=\"background:#fbcfe8\"></i>C-commanded</span><span><i style=\"background:#bae6fd\"></i>Dominated</span></div></div>",
+      "css": ".ds-canvas{--base:#f5f5f5;--surface:#fff;--surface-2:#fafafa;--surface-3:#f0f0f0;--ink:#1e1e1e;--muted:#6b6b6b;--border:#dfdfdf;--accent:#67e69e;--accent-ink:#0a0a0a;--accent-strong:#128049;--accent-rgb:103,230,158;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;position:relative;display:flex;align-items:center;justify-content:center;width:420px;height:240px;background:var(--surface);border:1px solid var(--border)}.ds-legend{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:4px 12px;min-height:28px;align-items:center;padding:4px 10px;background:var(--surface);border:1px solid var(--border);border-radius:5px;font-size:.74rem;color:var(--muted)}.ds-legend span{display:inline-flex;align-items:center;gap:6px}.ds-legend i{width:10px;height:10px;border-radius:2px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent)}"
     },
     {
       "name": "Status Chip",
       "kind": "chip",
       "refersTo": "status-chip",
-      "description": "Save state beside the title: coloured text on a 12% wash of itself.",
+      "description": "Save state: coloured text on a 12% wash; plain text in the app bar.",
       "html": "<span class=\"ds-chip ok\"><span class=\"ds-dot\"></span>Saved</span> <span class=\"ds-chip warn\"><span class=\"ds-dot\"></span>Unsaved</span>",
-      "css": ".ds-chip{--base:#fdf7e2;--surface:#fff;--surface-2:#fffcf2;--surface-3:#f2eddd;--ink:#073642;--muted:#586e75;--border:#ded9c4;--accent:#2176b5;--accent-ink:#fff;--accent-rgb:33,118,181;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:.76rem;font-weight:600;background:color-mix(in srgb,currentColor 12%,transparent)}.ds-chip.ok{color:var(--success)}.ds-chip.warn{color:var(--warn)}.ds-dot{width:6px;height:6px;border-radius:50%;background:currentColor}"
+      "css": ".ds-chip{--base:#f5f5f5;--surface:#fff;--surface-2:#fafafa;--surface-3:#f0f0f0;--ink:#1e1e1e;--muted:#6b6b6b;--border:#dfdfdf;--accent:#67e69e;--accent-ink:#0a0a0a;--accent-strong:#128049;--accent-rgb:103,230,158;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:.76rem;font-weight:600;background:color-mix(in srgb,currentColor 12%,transparent)}.ds-chip.ok{color:var(--success)}.ds-chip.warn{color:var(--warn)}.ds-dot{width:6px;height:6px;border-radius:50%;background:currentColor}"
     },
     {
-      "name": "Float",
-      "kind": "custom",
-      "refersTo": "float",
-      "description": "Signature frosted pill that holds one job's controls over a pane.",
-      "html": "<div class=\"ds-float-stage\"><div class=\"ds-float\"><span class=\"ds-crumb\">Syntax 101</span><span class=\"ds-sep\">/</span><span class=\"ds-title\">Passive clause</span><button class=\"ds-fbtn\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg> New</button><button class=\"ds-fsave\">Save</button></div></div>",
-      "css": ".ds-float-stage{--base:#fdf7e2;--surface:#fff;--surface-2:#fffcf2;--surface-3:#f2eddd;--ink:#073642;--muted:#586e75;--border:#ded9c4;--accent:#2176b5;--accent-ink:#fff;--accent-rgb:33,118,181;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;padding:24px;background:repeating-linear-gradient(0deg,#fff 0 23px,#f2eddd 23px 24px)}.ds-float{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:4px 4px 4px 10px;background:color-mix(in srgb,var(--surface) 72%,transparent);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);border:1px solid color-mix(in srgb,var(--border) 85%,transparent);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.07)}.ds-crumb{font-size:.98rem;font-weight:500;color:var(--muted);padding:0 4px}.ds-sep{color:var(--border)}.ds-title{font-size:.98rem;font-weight:600;color:var(--ink);padding:0 8px}.ds-fbtn{font:inherit;font-size:.85rem;font-weight:500;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:none;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}.ds-fbtn:hover{background:var(--surface-3);color:var(--ink)}.ds-fsave{font:inherit;font-size:.85rem;font-weight:500;height:34px;padding:0 14px;border:none;border-radius:9px;background:var(--accent);color:var(--accent-ink);cursor:pointer}.ds-fsave:hover{background:color-mix(in srgb,var(--accent) 86%,var(--ink))}.ds-fbtn:focus-visible,.ds-fsave:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ds-fbtn:active,.ds-fsave:active{transform:scale(.97)}"
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "My trees search in the app bar's centre slot; white with a Mint Strong border on focus.",
+      "html": "<label class=\"ds-search\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4 4\"/></svg><input type=\"search\" placeholder=\"Search all trees\" value=\"passive\"><button class=\"ds-clear\" aria-label=\"Clear search\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button></label>",
+      "css": ".ds-search{--surface:#fff;--surface-3:#f0f0f0;--ink:#1e1e1e;--muted:#6b6b6b;--border:#dfdfdf;--accent-strong:#128049;font-family:\"Host Grotesk\",system-ui,sans-serif;display:flex;align-items:center;gap:7px;width:340px;height:30px;padding:0 10px;border:1px solid transparent;border-radius:6px;background:var(--surface-3);color:var(--muted);cursor:text;transition:background-color .15s ease,border-color .15s ease}.ds-search:hover{border-color:var(--border)}.ds-search:focus-within{background:var(--surface);border-color:var(--accent-strong)}.ds-search input{flex:1;min-width:0;border:none;outline:none;background:transparent;font:inherit;font-size:.82rem;color:var(--ink)}.ds-search input::placeholder{color:var(--muted)}.ds-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}.ds-clear{display:grid;place-items:center;flex:none;width:20px;height:20px;padding:0;border:none;border-radius:4px;background:transparent;color:var(--muted);cursor:pointer}.ds-clear:hover{color:var(--ink);background:var(--surface-3)}.ds-clear:focus-visible{outline:2px solid var(--accent-strong);outline-offset:0}.ds-clear:active{transform:scale(.93)}"
     },
     {
-      "name": "Tree Card",
+      "name": "Projects Rail",
+      "kind": "nav",
+      "refersTo": "rail-item",
+      "description": "Flush 232px rail: 32px items, current item Grey Deep with a filled folder, tabular counts.",
+      "html": "<aside class=\"ds-rail\"><h2>Projects</h2><button class=\"ds-ri\" aria-current=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"><path d=\"M3 6.5A1.5 1.5 0 0 1 4.5 5h4l2 2h9A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z\"/></svg><span>LING 201 — HW 4</span><small>6</small></button><button class=\"ds-ri\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"><path d=\"M3 6.5A1.5 1.5 0 0 1 4.5 5h4l2 2h9A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z\"/></svg><span>Scratch</span><small>1</small></button><button class=\"ds-ri\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"><path d=\"M3 6.5A1.5 1.5 0 0 1 4.5 5h4l2 2h9A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z\"/></svg><span>Thesis ch. 3</span><small>0</small></button><button class=\"ds-ri ds-add\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg><span>New project</span></button></aside>",
+      "css": ".ds-rail{--surface-3:#f0f0f0;--ink:#1e1e1e;--muted:#6b6b6b;--accent-strong:#128049;font-family:\"Host Grotesk\",system-ui,sans-serif;display:flex;flex-direction:column;gap:1px;width:232px;padding:20px 10px 14px 12px;background:#fff}.ds-rail h2{margin:0 0 6px;padding:0 10px;font-size:.76rem;font-weight:600;color:var(--muted)}.ds-ri{font:inherit;display:flex;align-items:center;gap:9px;width:100%;height:32px;padding:0 10px;border:none;border-radius:6px;background:transparent;color:var(--ink);font-size:.84rem;text-align:left;cursor:pointer;transition:background-color .15s ease}.ds-ri svg{flex:none;color:var(--muted)}.ds-ri span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ds-ri small{font-size:.76rem;font-variant-numeric:tabular-nums;color:var(--muted)}.ds-ri:hover{background:var(--surface-3)}.ds-ri[aria-current=true]{background:var(--surface-3);font-weight:600}.ds-ri[aria-current=true] svg{color:var(--ink)}.ds-ri:focus-visible{outline:2px solid var(--accent-strong);outline-offset:-2px}.ds-ri:active{background:color-mix(in srgb,var(--surface-3) 92%,var(--ink))}.ds-add{color:var(--muted)}.ds-add:hover{color:var(--ink)}"
+    },
+    {
+      "name": "Start Tiles",
+      "kind": "button",
+      "refersTo": "start-tile",
+      "description": "New tree (mint icon square) and Start from example (white square) at the top of a project.",
+      "html": "<div class=\"ds-start-row\"><button class=\"ds-st\"><span class=\"ds-si ds-primary\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg></span><span class=\"ds-stx\"><b>New tree</b><small>Start from an empty editor</small></span></button><button class=\"ds-st\"><span class=\"ds-si\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M12 5L6 18M12 5l6 13\"/><circle cx=\"12\" cy=\"5\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"6\" cy=\"18\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"18\" cy=\"18\" r=\"1.6\" fill=\"currentColor\"/></svg></span><span class=\"ds-stx\"><b>Start from example</b><small>A finished tree to edit or learn from</small></span></button></div>",
+      "css": ".ds-start-row{--surface:#fff;--surface-3:#f0f0f0;--ink:#1e1e1e;--muted:#6b6b6b;--accent:#67e69e;--accent-ink:#0a0a0a;--accent-strong:#128049;font-family:\"Host Grotesk\",system-ui,sans-serif;display:grid;grid-template-columns:repeat(2,272px);gap:12px 20px}.ds-st{font:inherit;display:flex;align-items:center;gap:12px;min-width:0;padding:10px 14px 10px 10px;border:none;border-radius:10px;background:var(--surface-3);color:var(--ink);text-align:left;cursor:pointer;transition:background-color .15s ease}.ds-st:hover{background:color-mix(in srgb,var(--surface-3) 92%,var(--ink))}.ds-st:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}.ds-st:active{transform:scale(.99)}.ds-si{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--surface);color:var(--ink)}.ds-si.ds-primary{background:var(--accent);color:var(--accent-ink)}.ds-stx{display:flex;flex-direction:column;gap:1px;min-width:0}.ds-stx b{font-size:.86rem;font-weight:600}.ds-stx small{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+    },
+    {
+      "name": "File Tile",
       "kind": "card",
-      "refersTo": "tree-card",
-      "description": "Saved tree in My trees: outline preview over title and metadata.",
-      "html": "<button class=\"ds-card\"><span class=\"ds-prev\"><svg width=\"120\" height=\"80\" viewBox=\"0 0 120 80\" fill=\"none\" stroke=\"#073642\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M60 10L30 40M60 10L90 40M30 40L15 70M30 40L45 70M90 40L90 70\"/><g fill=\"#073642\" stroke=\"none\"><circle cx=\"60\" cy=\"10\" r=\"3\"/><circle cx=\"30\" cy=\"40\" r=\"3\"/><circle cx=\"90\" cy=\"40\" r=\"3\"/></g></svg></span><span class=\"ds-cbody\"><b>Passive clause</b><small>Edited 2 days ago</small></span></button>",
-      "css": ".ds-card{--base:#fdf7e2;--surface:#fff;--surface-2:#fffcf2;--surface-3:#f2eddd;--ink:#073642;--muted:#586e75;--border:#ded9c4;--accent:#2176b5;--accent-ink:#fff;--accent-rgb:33,118,181;--danger:#dc322f;--danger-bg:#fbeae4;--success:#0f7b55;--warn:#b45309;font-family:\"Host Grotesk\",system-ui,sans-serif;display:flex;flex-direction:column;width:260px;padding:0;text-align:left;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}.ds-card:hover{transform:translateY(-2px);box-shadow:0 1px 2px rgba(80,60,0,.06),0 10px 28px rgba(80,60,0,.08);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}.ds-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ds-card:active{transform:none}.ds-prev{display:flex;align-items:center;justify-content:center;height:190px;margin:6px 6px 0;border-radius:10px;background:var(--surface-2)}.ds-cbody{display:flex;flex-direction:column;gap:3px;padding:12px 16px 14px}.ds-cbody b{font-weight:600;font-size:.95rem}.ds-cbody small{color:var(--muted);font-size:.8rem}"
+      "refersTo": "file-tile-preview",
+      "description": "Saved tree on My trees: a borderless grey 4:3 well with the outline preview, title and meta beneath; ⋯ on hover.",
+      "html": "<div class=\"ds-tile\"><button class=\"ds-open\"><span class=\"ds-well\"><svg width=\"120\" height=\"84\" viewBox=\"0 0 120 84\" fill=\"none\" stroke=\"#1e1e1e\" stroke-width=\"1.5\" stroke-linecap=\"round\"><path d=\"M60 10L34 38M60 10L86 38M34 38L20 70M34 38L48 70M86 38L86 70\"/><g fill=\"#1e1e1e\" stroke=\"none\"><circle cx=\"60\" cy=\"10\" r=\"4\"/><circle cx=\"34\" cy=\"38\" r=\"4\"/><circle cx=\"86\" cy=\"38\" r=\"4\"/></g><g fill=\"#fff\"><circle cx=\"20\" cy=\"70\" r=\"4\"/><circle cx=\"48\" cy=\"70\" r=\"4\"/><circle cx=\"86\" cy=\"70\" r=\"4\"/></g></svg></span><span class=\"ds-tt\">Passive: was eaten</span><span class=\"ds-tm\">Edited yesterday</span></button><span class=\"ds-tag\">In editor</span><button class=\"ds-more\" aria-label=\"Actions\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><circle cx=\"5\" cy=\"12\" r=\"1.7\"/><circle cx=\"12\" cy=\"12\" r=\"1.7\"/><circle cx=\"19\" cy=\"12\" r=\"1.7\"/></svg></button></div>",
+      "css": ".ds-tile{--surface:#fff;--surface-3:#f0f0f0;--ink:#1e1e1e;--muted:#6b6b6b;--border:#dfdfdf;--accent-strong:#128049;font-family:\"Host Grotesk\",system-ui,sans-serif;position:relative;width:260px}.ds-open{font:inherit;display:flex;flex-direction:column;width:100%;padding:0;border:none;background:none;color:var(--ink);text-align:left;cursor:pointer}.ds-well{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;margin-bottom:10px;padding:18px 16px;border-radius:10px;background:var(--surface-3);transition:background-color .15s ease}.ds-tile:hover .ds-well{background:color-mix(in srgb,var(--surface-3) 92%,var(--ink))}.ds-open:focus-visible{outline:none}.ds-open:focus-visible .ds-well{outline:2px solid var(--accent-strong);outline-offset:2px}.ds-open:active .ds-well{background:color-mix(in srgb,var(--surface-3) 86%,var(--ink))}.ds-tt{font-size:.88rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds-tm{margin-top:2px;font-size:.76rem;color:var(--muted)}.ds-tag{position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;font-size:.7rem;font-weight:600;background:var(--ink);color:var(--surface);pointer-events:none}.ds-more{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer;opacity:0;transition:opacity .12s ease}.ds-tile:hover .ds-more,.ds-tile:focus-within .ds-more{opacity:1}.ds-more:hover{background:var(--surface-3)}.ds-more:focus-visible{outline:2px solid var(--accent-strong);outline-offset:1px}@media (hover:none){.ds-more{opacity:1}}"
+    },
+    {
+      "name": "Compact Menu",
+      "kind": "custom",
+      "refersTo": "menu-item-compact",
+      "description": "⋯ and right-click menu: one-line items with a 16px icon column; Delete last, after a separator, in red.",
+      "html": "<div class=\"ds-cm\" role=\"menu\"><button role=\"menuitem\"><i><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h8l4 4v14H6zM14 3v4h4\"/></svg></i>Open</button><button role=\"menuitem\"><i><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20h4L19 9l-4-4L4 16zM13 7l4 4\"/></svg></i>Rename</button><button role=\"menuitem\"><i><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6.5A1.5 1.5 0 0 1 4.5 5h4l2 2h9A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5zM10 13h6M13 10l3 3-3 3\"/></svg></i>Move to…</button><button role=\"menuitem\"><i><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/></svg></i>Download</button><div class=\"ds-sep\" role=\"separator\"></div><button role=\"menuitem\" class=\"ds-danger\"><i><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13\"/></svg></i>Delete</button></div>",
+      "css": ".ds-cm{--surface:#fff;--surface-3:#f0f0f0;--ink:#1e1e1e;--muted:#6b6b6b;--border:#dfdfdf;--danger:#dc322f;--danger-bg:#fbeae4;font-family:\"Host Grotesk\",system-ui,sans-serif;display:inline-flex;flex-direction:column;min-width:220px;padding:4px;background:var(--surface);border:1px solid var(--border);border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 28px rgba(0,0,0,.08)}.ds-cm button{font:inherit;display:flex;align-items:center;gap:9px;height:30px;padding:0 10px 0 8px;border:none;border-radius:4px;background:transparent;color:var(--ink);font-size:.84rem;font-weight:400;text-align:left;cursor:pointer}.ds-cm i{display:grid;place-items:center;width:16px;flex:none;color:var(--muted)}.ds-cm button:hover,.ds-cm button:focus-visible{background:var(--surface-3);outline:none}.ds-cm button:active{background:var(--border)}.ds-cm .ds-danger,.ds-cm .ds-danger i{color:var(--danger)}.ds-cm .ds-danger:hover,.ds-cm .ds-danger:focus-visible{background:var(--danger-bg)}.ds-sep{height:1px;margin:4px 6px;background:var(--border)}"
     }
   ],
   "narrative": {
     "northStar": "The Linguist's Workbench",
-    "overview": "A well-kept bench for one job: building a correct tree. The bracket notation and the tree drawing are the work on the bench, and they fill it edge to edge. Every tool sits within reach, as a small frosted pill set down over the work, and nothing on the bench is ornamental. People come back to it night after night for homework, lectures and papers, so it is built for repeated use: things stay where they were, controls are the size of a hand, and the interface never asks to be looked at.\n\nThe feel is **precise**: tight alignment, exact control heights, code-editor discipline in the text pane, and a single accent blue used only where something is chosen or about to be committed. Warmth comes from the cream paper under the work, not from decoration.\n\nThe workbench rejects three looks. **Boxed panels:** framed cards in rows with cream gaps around them; the full-page editor exists to get away from that. **Generic SaaS:** gradients, big hero type, purple-blue startup styling. **Dated academic:** the plain, form-like look of older linguistics tools.",
+    "overview": "A well-kept bench for one job: building a correct tree. The bracket notation and the tree drawing are the work on the bench, and they take up nearly all of it. The tools are laid out the way people already know from Figma and Photoshop: one thin app bar across the top, a labelled bar over each pane, and nothing on the bench that is only for decoration. My trees is the bench's file drawer, laid out like a design tool's file browser: the same app bar, a flush rail of projects, and the trees as outline previews in grey wells. People come back to it night after night for homework, lectures and papers, so it is built for repeated use: things stay where they were, every control sits in a predictable place, and the interface never asks to be looked at.\n\nThe feel is **precise**: tight alignment, exact control heights, hairline dividers, code-editor discipline in the text pane, and a single mint accent used only where something is about to be committed. The chrome is neutral grey, so the tree's own colours are the only colour on the bench.\n\nThe workbench rejects three looks. **Boxed panels:** framed cards in rows with gaps around them, or a bordered panel holding bordered cards that lift on hover. Docked panels that meet at hairlines are not boxed panels, and neither are borderless grey wells. **Generic SaaS:** gradients, big hero type, purple-blue startup styling. **Dated academic:** the plain, form-like look of older linguistics tools.",
     "keyCharacteristics": [
-      "The editor and the tree fill the page under the navbar; there are no framing panels.",
-      "Controls float over the work in frosted pills (72% surface, 14px blur), grouped by job.",
-      "Warm cream paper, slate ink, one accent blue.",
+      "The editor fills the viewport: a 44px app bar, then two docked panes split by a draggable divider. No global navbar on either route; the editor and My trees share the same app bar.",
+      "Each pane has a 36px bar with its name on the left and borderless tools on the right.",
+      "My trees is a file browser: a flush rail on the left, then a start row and a grid of borderless preview tiles, with actions one ⋯ away.",
+      "The tree sits directly on the white pane, with no frame or artboard; the pane's background is the export background.",
+      "Neutral greys, near-black ink, one mint accent with black text on it.",
       "Three type voices: Boldonse for the name, Host Grotesk for the interface, IBM Plex Mono for notation.",
       "Colour is reserved for the tree, its relations, and status."
     ],
     "rules": [
       {
-        "name": "The One Blue Rule",
-        "body": "Ink Blue marks the one thing that is chosen or about to be committed. If two blue things compete in one view, one of them is wrong.",
+        "name": "The One Mint Rule",
+        "body": "A mint fill marks the one thing that is about to be committed. If two mint fills compete in one view, one of them is wrong. In the editor that is Export; Save is outlined and the current tab is grey, not mint. On My trees it is the New tree icon square; the current project and the \"In editor\" tag are grey and ink, not mint. Text on mint is always Mint Ink.",
         "section": "colors"
       },
       {
         "name": "The Colour Belongs to the Tree Rule",
-        "body": "Saturated colour appears only in the tree drawing, the relation highlights and the status chips. Chrome is cream, white, slate and one blue.",
+        "body": "Saturated colour appears only in the tree drawing, the relation highlights and the status text. Chrome is white, grey, ink and one mint.",
         "section": "colors"
       },
       {
         "name": "The One Base Rule",
-        "body": "Light-mode creams are never hard-coded. Change `--base` and let `--surface-2`, `--surface-3` and `--border` follow.",
+        "body": "Light-mode greys are never hard-coded. Change `--base` and let `--surface-2`, `--surface-3` and `--border` follow.",
         "section": "colors"
       },
       {
@@ -463,30 +558,37 @@
         "section": "typography"
       },
       {
-        "name": "The Lift Means Float Rule",
-        "body": "A shadow means the element sits above the work and the work continues beneath it. Anything that sits in the flow gets a border, not a shadow.",
+        "name": "The Lift Means Open Rule",
+        "body": "A shadow means the element has opened over the work and will close again: menus, popovers, dialogs. Anything docked or sitting in the flow gets a hairline border, not a shadow.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** let the editor and the tree fill the page edge to edge, and put controls in floats over them.",
-      "**Do** group floating controls by job, one pill per job, and pad pane content so it starts and ends clear of the pills (72 to 76px).",
-      "**Do** derive every light-mode cream from `--base` (#fdf7e2); use `--surface-2` for quiet fills and `--surface-3` for hovers only.",
-      "**Do** keep Ink Blue (#2176b5) for the one chosen or committing element in view, plus focus outlines.",
-      "**Do** keep control heights consistent within a row (34px buttons, 32px tabs, 30px segments, 44px floats).",
+      "**Do** follow desktop editor conventions in the editor: one app bar, a labelled bar over each pane, panes that meet at hairlines.",
+      "**Do** keep app-bar controls at 28px with 5px corners, pane tools at 26px with 4px corners, the pane bar at 36px and the sentence row at 42px.",
+      "**Do** collapse button labels to icons as space runs out (1100px, 760px, 560px), rather than dropping controls.",
+      "**Do** derive every light-mode grey from `--base` (#f5f5f5); use `--surface-2` for quiet fills and `--surface-3` for hovers and the current app-bar tab.",
+      "**Do** keep the mint fill (#67e69e) for the one committing element in view, with black (Mint Ink) text and icons on it. In the editor that is Export. Use Mint Strong for mint text and focus outlines.",
+      "**Do** keep the tree directly on the pane background. Don't draw a frame or artboard around it.",
       "**Do** write `-webkit-backdrop-filter` before `backdrop-filter`.",
-      "**Do** hide controls that have nothing to act on, rather than showing them disabled.",
+      "**Do** hide controls that have nothing to act on, rather than showing them disabled (zoom on an empty tree; search, sort and Download backup before there are trees).",
+      "**Do** show saved trees on My trees as borderless Grey Deep wells (10px corners, 4:3) with the title and muted meta beneath; hover darkens the well.",
+      "**Do** put per-item actions in a ⋯ menu that right-click also opens, using compact one-line items with the destructive item last, after a separator, in Signal Red.",
+      "**Do** keep the My trees rail flush: no border or fill, 32px items with 6px corners, the current item in Grey Deep.",
       "**Do** respect `prefers-reduced-motion`; motion stays short (0.12 to 0.25s ease) and moves at most 6px."
     ],
     "donts": [
       "**Don't** change how trees are drawn: node fonts, colours, spacing and lines belong to the renderer.",
-      "**Don't** bring back boxed panels: framed cards in rows with cream gaps around them, or toolbars on rows of their own.",
+      "**Don't** bring back boxed panels: framed cards in rows with gaps around them.",
+      "**Don't** build new editor UI on the legacy floating pills, or new pages on the legacy My trees cards, navbar or segmented control; they exist only for `standardEditor: false`.",
+      "**Don't** give tiles a border, a shadow or a hover lift, or use a dashed border for an empty state.",
       "**Don't** drift into generic SaaS styling: gradients, big hero type, purple-blue palettes, decorative illustration.",
       "**Don't** fall back on the dated academic look: plain form controls, grey boxes, default browser styling.",
-      "**Don't** put saturated colour in the chrome; it belongs to the tree, its relations and the status chips.",
-      "**Don't** set sentences in Boldonse, or use it below 0.92rem.",
-      "**Don't** add counters or metrics (node, leaf, character, line counts) to the interface.",
-      "**Don't** use a shadow on anything that sits in the flow; borders separate, shadows float."
+      "**Don't** put saturated colour in the chrome; it belongs to the tree, its relations and the status text.",
+      "**Don't** set sentences in Boldonse, or use it below 0.74rem.",
+      "**Don't** use the sparkle icon as a stand-in for \"example\" or anything else; it reads as AI.",
+      "**Don't** add counters or metrics (node, leaf, character, line counts) to the editor. Tree counts per project on My trees are the exception.",
+      "**Don't** put a shadow on anything docked or in the flow; hairlines separate, shadows are for menus, popovers and dialogs."
     ]
   }
 }
